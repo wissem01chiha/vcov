@@ -32,7 +32,7 @@
 #include "CTemplate.hpp"
 #include "CoverageRate.hpp"
 #include "ExporterException.hpp"
-#include "OpenCppCoverageVersion.hpp"
+#include "VcovVersion.hpp"
 #include "Tool.hpp"
 
 namespace cov = CppCoverage;
@@ -133,7 +133,7 @@ namespace Exporter
         dictionary->SetValue(TitleTemplate, titleStr);
         dictionary->SetValue(MainMessageTemplate, ToString(message));
         dictionary->SetValue(OCCProjectLink, ActualProjectLink);
-        dictionary->SetValue(OCCVersion, OPENCPPCOVERAGE_VERSION);
+        dictionary->SetValue(OCCVersion, VCOV_VERSION);
 
         return dictionary;
     }
@@ -197,7 +197,7 @@ namespace Exporter
         dictionary.SetValue(BodyOnLoadTemplate, bodyLoad);
         dictionary.SetValue(SourceWarningMessageTemplate, warning);
         dictionary.SetValue(OCCProjectLink, ActualProjectLink);
-        dictionary.SetValue(OCCVersion, OPENCPPCOVERAGE_VERSION);
+        dictionary.SetValue(OCCVersion, VCOV_VERSION);
         WriteTemplate(dictionary, fileTemplatePath_, output);
     }
     //-------------------------------------------------------------------------

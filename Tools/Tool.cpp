@@ -29,7 +29,6 @@
 // along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
 #include "Tool.hpp"
-#include "Log.hpp"
 #include "ToolsException.hpp"
 
 namespace fs = std::filesystem;
@@ -88,6 +87,11 @@ namespace Tools
             return { buffer.begin(), buffer.end() };
         }
     } // namespace
+
+    BOOST_LOG_INLINE_GLOBAL_LOGGER_DEFAULT(
+        globalLogger, boost::log::sources::wseverity_logger<boost::log::trivial::severity_level>)
+
+#define LOG_INFO BOOST_LOG_SEV(globalLogger::get(), boost::log::trivial::info)
 
     //-----------------------------------------------------------------------------
     fs::path GetExecutableFolder()

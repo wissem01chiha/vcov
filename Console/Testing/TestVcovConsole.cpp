@@ -28,17 +28,8 @@
 // You should have received a copy of the GNU General Public License
 // along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
-#include <boost/algorithm/string/predicate.hpp>
-#include "CppCoverage/ExportOptionParser.hpp"
-#include "CppCoverage/FilterAssistant.hpp"
-#include "CppCoverage/OptionsParser.hpp"
-#include "CppCoverage/ProgramOptions.hpp"
-#include "OpenCppCoverage/OpenCppCoverage.hpp"
-#include "TestCoverageConsole/TestCoverageConsole.hpp"
-#include "TestHelper/TemporaryPath.hpp"
-#include "Tools/ScopedAction.hpp"
-#include "Tools/Tool.hpp"
-#include "OpenCppCoverageTestTools.hpp"
+#include "Vcov.hpp"
+#include "TemporaryPath.hpp"
 
 namespace fs  = std::filesystem;
 namespace cov = CppCoverage;
@@ -48,7 +39,7 @@ namespace OpenCppCoverageTest
     namespace
     {
         //---------------------------------------------------------------------
-        void CheckOutputDirectory(const TestHelper::TemporaryPath& tempFolder)
+        void CheckOutputDirectory(const TemporaryPath& tempFolder)
         {
             ASSERT_FALSE(fs::is_empty(tempFolder.GetPath()));
         }

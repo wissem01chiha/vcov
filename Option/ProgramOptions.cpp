@@ -31,7 +31,7 @@
 #include "ProgramOptions.hpp"
 #include "CppCoverageException.hpp"
 #include "ExportOptionParser.hpp"
-#include "OpenCppCoverageVersion.hpp"
+#include "VcovVersion.hpp"
 #include "OptionsParser.hpp"
 #include "Tool.hpp"
 
@@ -193,7 +193,7 @@ namespace CppCoverage
     {
         std::ostringstream output;
 
-        output << "OpenCppCoverage Version: " << OPENCPPCOVERAGE_VERSION << std::endl;
+        output << "Vcov Version: " << VCOV_VERSION << std::endl;
         output << std::endl;
         programOptions.visibleOptions_.print(output);
 

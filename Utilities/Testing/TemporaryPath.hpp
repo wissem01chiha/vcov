@@ -30,18 +30,27 @@
 
 #pragma once
 
-#include "CommonExport.h"
-#include "CommonPCH.h"
+#include "TestingPCH.h"
+#include "TestingExport.h"
+#include "TemporaryPathOption.hpp"
 
-namespace Tools
+namespace Testing
 {
-    VCOV_COMMONEXPORT_DLL MINIDUMP_TYPE GetMiniDumpDefaultType();
+    class  VCOV_TESTINGEXPORT_DLL TemporaryPath
+    {
+      public:
+        explicit TemporaryPath(TemporaryPathOption = TemporaryPathOption::DoNotCreate);
+        ~TemporaryPath();
 
-    VCOV_COMMONEXPORT_DLL void CreateMiniDump(MINIDUMP_EXCEPTION_INFORMATION& minidumpInfo,
-                                              HANDLE hFile, const wchar_t* dmpFilename);
+        operator const std::filesystem::path&() const;
+        const std::filesystem::path& GetPath() const;
+        const std::filesystem::path* operator->() const;
 
-    VCOV_COMMONEXPORT_DLL LONG WINAPI
-    CreateMiniDumpOnUnHandledException(PEXCEPTION_POINTERS exceptionInfo);
+      private:
+        TemporaryPath(const TemporaryPath&)            = delete;
+        TemporaryPath& operator=(const TemporaryPath&) = delete;
 
-    VCOV_COMMONEXPORT_DLL void CreateMiniDumpOnUnHandledException();
-} // namespace Tools
+      private:
+        std::filesystem::path path_;
+    };
+} // namespace Testing

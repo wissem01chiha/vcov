@@ -30,17 +30,17 @@
 
 #pragma once
 
-#include "CommonExport.h"
-#include "CommonPCH.h"
+#include "ToolsExport.h"
+#include "ToolsPCH.h"
 
 namespace Tools
 {
-    VCOV_COMMONEXPORT_DLL std::wstring LocalToWString(const std::string&);
-    VCOV_COMMONEXPORT_DLL std::wstring Utf8ToWString(const std::string&);
-    VCOV_COMMONEXPORT_DLL std::string ToLocalString(const std::wstring&);
-    VCOV_COMMONEXPORT_DLL std::string ToUtf8String(const std::wstring&);
+    VCOV_TOOLSEXPORT_DLL std::wstring LocalToWString(const std::string&);
+    VCOV_TOOLSEXPORT_DLL std::wstring Utf8ToWString(const std::string&);
+    VCOV_TOOLSEXPORT_DLL std::string ToLocalString(const std::wstring&);
+    VCOV_TOOLSEXPORT_DLL std::string ToUtf8String(const std::wstring&);
 
-    VCOV_COMMONEXPORT_DLL boost::optional<std::wstring> Try(std::function<void()>);
+    VCOV_TOOLSEXPORT_DLL boost::optional<std::wstring> Try(std::function<void()>);
 
     template <typename Exception, typename Fct>
     decltype(auto) Try(Fct fct, std::function<std::string(const std::string&)> buildErrorMsg)
@@ -62,12 +62,13 @@ namespace Tools
         throw Exception(buildErrorMsg(error));
     }
 
-    VCOV_COMMONEXPORT_DLL std::filesystem::path GetExecutableFolder();
+    VCOV_TOOLSEXPORT_DLL std::filesystem::path GetExecutableFolder();
 
-    VCOV_COMMONEXPORT_DLL void ShowOutputMessage(const std::wstring&          message,
-                                                 const std::filesystem::path& path);
-    VCOV_COMMONEXPORT_DLL std::wstring GetSeparatorLine();
+    VCOV_TOOLSEXPORT_DLL void ShowOutputMessage(const std::wstring&          message,
+                                                const std::filesystem::path& path);
+    VCOV_TOOLSEXPORT_DLL std::wstring GetSeparatorLine();
 
-    VCOV_COMMONEXPORT_DLL void CreateParentFolderIfNeeded(const std::filesystem::path& path);
-    VCOV_COMMONEXPORT_DLL bool FileExists(const std::filesystem::path& path);
+    VCOV_TOOLSEXPORT_DLL void CreateParentFolderIfNeeded(const std::filesystem::path& path);
+    VCOV_TOOLSEXPORT_DLL bool FileExists(const std::filesystem::path& path);
+
 } // namespace Tools

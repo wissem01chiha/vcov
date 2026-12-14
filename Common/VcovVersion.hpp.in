@@ -30,4 +30,4 @@
 
 #pragma once
 
-#define OPENCPPCOVERAGE_VERSION "0.9.10.0"
+#define VCOV_VERSION "0.9.10.0"

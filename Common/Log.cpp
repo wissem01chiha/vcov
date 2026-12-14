@@ -35,65 +35,61 @@ namespace sinks    = boost::log::sinks;
 namespace keywords = boost::log::keywords;
 namespace expr     = boost::log::expressions;
 
-namespace Tools
+namespace
 {
-    namespace
-    {
-        //-------------------------------------------------------------------------
-        void SetLogSink(boost::shared_ptr<logging::sinks::sink> sink)
-        {
-            logging::core::get()->remove_all_sinks();
-            logging::core::get()->add_sink(sink);
-        }
-    } // namespace
-
     //-------------------------------------------------------------------------
-    void InitConsoleAndFileLog(const std::filesystem::path& logPath)
+    void SetLogSink(boost::shared_ptr<logging::sinks::sink> sink)
     {
-        boost::log::add_common_attributes();
-
-        auto fileSink = logging::add_file_log(
-            logPath.wstring(), boost::log::keywords::format =
-                                   expr::stream << "["
-                                                << expr::format_date_time<boost::posix_time::ptime>(
-                                                       "TimeStamp", "%Y-%m-%d %H:%M:%S")
-                                                << "] [" << logging::trivial::severity << "] "
-                                                << expr::message);
-
-        auto consoleSink = logging::add_console_log(
-            std::clog, boost::log::keywords::format = expr::stream
-                                                      << "[" << logging::trivial::severity << "] "
-                                                      << expr::message);
-
-        // Set correct endocing for special char
-        auto loc = boost::locale::generator()("en_US.UTF-8");
-        fileSink->imbue(loc);
-        consoleSink->imbue(loc);
+        logging::core::get()->remove_all_sinks();
+        logging::core::get()->add_sink(sink);
     }
+} // namespace
 
-    //-------------------------------------------------------------------------
-    void SetLoggerMinSeverity(boost::log::trivial::severity_level minSeverity)
-    {
-        auto filter = logging::trivial::severity >= minSeverity;
+//-------------------------------------------------------------------------
+void InitConsoleAndFileLog(const std::filesystem::path& logPath)
+{
+    boost::log::add_common_attributes();
 
-        logging::core::get()->set_filter(filter);
-    }
+    auto fileSink = logging::add_file_log(
+        logPath.wstring(),
+        boost::log::keywords::format =
+            expr::stream << "["
+                         << expr::format_date_time<boost::posix_time::ptime>("TimeStamp",
+                                                                             "%Y-%m-%d %H:%M:%S")
+                         << "] [" << logging::trivial::severity << "] " << expr::message);
 
-    //-------------------------------------------------------------------------
-    void EnableLogger(bool isEnabled)
-    {
-        logging::core::get()->set_logging_enabled(isEnabled);
-    }
+    auto consoleSink = logging::add_console_log(
+        std::clog, boost::log::keywords::format = expr::stream << "[" << logging::trivial::severity
+                                                               << "] " << expr::message);
 
-    //-------------------------------------------------------------------------
-    void InitLoggerOstream(const boost::shared_ptr<std::ostringstream>& ostr)
-    {
-        typedef sinks::synchronous_sink<sinks::text_ostream_backend> text_sink;
-        auto sink    = boost::make_shared<text_sink>();
-        auto backend = sink->locked_backend();
+    // Set correct endocing for special char
+    auto loc = boost::locale::generator()("en_US.UTF-8");
+    fileSink->imbue(loc);
+    consoleSink->imbue(loc);
+}
 
-        backend->add_stream(ostr);
-        backend->auto_flush(true);
-        SetLogSink(sink);
-    }
-} // namespace Tools
+//-------------------------------------------------------------------------
+void SetLoggerMinSeverity(boost::log::trivial::severity_level minSeverity)
+{
+    auto filter = logging::trivial::severity >= minSeverity;
+
+    logging::core::get()->set_filter(filter);
+}
+
+//-------------------------------------------------------------------------
+void EnableLogger(bool isEnabled)
+{
+    logging::core::get()->set_logging_enabled(isEnabled);
+}
+
+//-------------------------------------------------------------------------
+void InitLoggerOstream(const boost::shared_ptr<std::ostringstream>& ostr)
+{
+    typedef sinks::synchronous_sink<sinks::text_ostream_backend> text_sink;
+    auto sink    = boost::make_shared<text_sink>();
+    auto backend = sink->locked_backend();
+
+    backend->add_stream(ostr);
+    backend->auto_flush(true);
+    SetLogSink(sink);
+}

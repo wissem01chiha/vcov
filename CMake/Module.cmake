@@ -36,12 +36,6 @@ function (vcov_module_add_module name)
             ${Dia_LIBRARIES}
             DbgHelp.lib
         )
-        if(BUILD_SHARED_LIBS)
-            target_link_libraries(${name} PUBLIC Poco::Foundation)
-        endif()
-        if(VCOV_BUILD_TESTS)
-            target_link_libraries(${name} PUBLIC Testing)
-        endif()
     else()
         add_library(${name} INTERFACE)
         target_sources(${name} INTERFACE ${_vcov_HEADERS})
@@ -51,11 +45,11 @@ function (vcov_module_add_module name)
             ${CMAKE_BINARY_DIR}
             ${Dia_INCLUDE_DIRS}
         )
-        if(VCOV_BUILD_TESTS)
-            target_link_libraries(${name} PUBLIC Testing)
-        endif()
     endif()
-    target_precompile_headers(${name} PRIVATE ${name}PCH.h)
+    set(PCH_FILE "${CMAKE_CURRENT_SOURCE_DIR}/${name}PCH.h")
+    if(EXISTS "${PCH_FILE}")
+        target_precompile_headers(${name} PRIVATE "${PCH_FILE}")
+    endif()
     add_library(vcov::${name} ALIAS ${name})
 endfunction()
 
@@ -97,15 +91,17 @@ function (vcov_module_add_dependencies module)
 endfunction()
 
 #[==[.rst:
-.. cmake:command:: vcov_module_add_test
+.. cmake:command:: vcov_module_add_testing
 
   .. code-block:: cmake
 
     vcov_module_add_test(<name>)
 #]==]
-function (vcov_module_add_test module)
-    enable_testing()
-    add_subdirectory(Testing)
+function (vcov_module_add_testing)
+    if(VCOV_BUILD_TESTS)
+        enable_testing()
+        add_subdirectory(Testing)
+    endif()
 endfunction()
 
 #[==[.rst:

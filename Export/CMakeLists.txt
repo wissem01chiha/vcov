@@ -23,4 +23,4 @@ vcov_module_add_dependencies(Export
     DEPENDENCIES    
         Common
 )
-vcov_module_add_test(Export)
+vcov_module_add_testing()

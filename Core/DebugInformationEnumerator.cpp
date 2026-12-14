@@ -32,7 +32,6 @@
 #include "CppCoverageException.hpp"
 #include "Log.hpp"
 
-
 namespace CppCoverage
 {
 

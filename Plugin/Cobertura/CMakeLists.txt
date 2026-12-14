@@ -15,4 +15,4 @@ vcov_module_add_dependencies(Cobertura
         Plugin
         Coverage
 )
-vcov_module_add_test(Cobertura)
+vcov_module_add_testing()

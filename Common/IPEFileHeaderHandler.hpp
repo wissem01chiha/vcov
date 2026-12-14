@@ -33,41 +33,15 @@
 #include "CommonExport.h"
 #include "CommonPCH.h"
 
-namespace Tools
+namespace Common
 {
-    VCOV_COMMONEXPORT_DLL std::wstring LocalToWString(const std::string&);
-    VCOV_COMMONEXPORT_DLL std::wstring Utf8ToWString(const std::string&);
-    VCOV_COMMONEXPORT_DLL std::string ToLocalString(const std::wstring&);
-    VCOV_COMMONEXPORT_DLL std::string ToUtf8String(const std::wstring&);
-
-    VCOV_COMMONEXPORT_DLL boost::optional<std::wstring> Try(std::function<void()>);
-
-    template <typename Exception, typename Fct>
-    decltype(auto) Try(Fct fct, std::function<std::string(const std::string&)> buildErrorMsg)
+    class VCOV_COMMONEXPORT_DLL IPEFileHeaderHandler
     {
-        std::string error;
-        try
-        {
-            return fct();
-        }
-        catch (const std::exception& e)
-        {
-            error = e.what();
-        }
-        catch (...)
-        {
-            error = "Unknow";
-        }
-
-        throw Exception(buildErrorMsg(error));
-    }
-
-    VCOV_COMMONEXPORT_DLL std::filesystem::path GetExecutableFolder();
-
-    VCOV_COMMONEXPORT_DLL void ShowOutputMessage(const std::wstring&          message,
-                                                 const std::filesystem::path& path);
-    VCOV_COMMONEXPORT_DLL std::wstring GetSeparatorLine();
-
-    VCOV_COMMONEXPORT_DLL void CreateParentFolderIfNeeded(const std::filesystem::path& path);
-    VCOV_COMMONEXPORT_DLL bool FileExists(const std::filesystem::path& path);
-} // namespace Tools
+      public:
+        virtual ~IPEFileHeaderHandler()                      = default;
+        virtual void OnNtHeader32(HANDLE hProcess, DWORD64 baseOfImage,
+                                  const IMAGE_NT_HEADERS32&) = 0;
+        virtual void OnNtHeader64(HANDLE hProcess, DWORD64 baseOfImage,
+                                  const IMAGE_NT_HEADERS64&) = 0;
+    };
+} // namespace Common

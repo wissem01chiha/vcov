@@ -30,11 +30,11 @@
 
 #pragma once
 
-#include "CommonExport.h"
+#include "TestingExport.h"
 
 namespace Testing
 {
-    enum class VCOV_COMMONEXPORT_DLL TemporaryPathOption
+    enum class VCOV_TESTINGEXPORT_DLL TemporaryPathOption
     {
         DoNotCreate,
         CreateAsFile,

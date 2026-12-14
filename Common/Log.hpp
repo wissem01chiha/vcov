@@ -43,14 +43,10 @@ BOOST_LOG_INLINE_GLOBAL_LOGGER_DEFAULT(
 #define LOG_WARNING BOOST_LOG_SEV(globalLogger::get(), boost::log::trivial::warning)
 #define LOG_ERROR BOOST_LOG_SEV(globalLogger::get(), boost::log::trivial::error)
 
-namespace Tools
-{
-    void VCOV_COMMONEXPORT_DLL InitConsoleAndFileLog(const std::filesystem::path& logPath);
-    void VCOV_COMMONEXPORT_DLL
-    SetLoggerMinSeverity(boost::log::trivial::severity_level minSeverity);
-    void VCOV_COMMONEXPORT_DLL EnableLogger(bool isEnabled);
-    void VCOV_COMMONEXPORT_DLL InitLoggerOstream(const boost::shared_ptr<std::ostringstream>& ostr);
-} // namespace Tools
+void VCOV_COMMONEXPORT_DLL InitConsoleAndFileLog(const std::filesystem::path& logPath);
+void VCOV_COMMONEXPORT_DLL SetLoggerMinSeverity(boost::log::trivial::severity_level minSeverity);
+void VCOV_COMMONEXPORT_DLL EnableLogger(bool isEnabled);
+void VCOV_COMMONEXPORT_DLL InitLoggerOstream(const boost::shared_ptr<std::ostringstream>& ostr);
 
 namespace boost
 {

@@ -33,17 +33,13 @@
 #include <filesystem>
 #include <fstream>
 #include <regex>
-
 #include <boost/algorithm/string.hpp>
-
 #include "Plugin/Exporter/CoverageData.hpp"
 #include "Plugin/Exporter/FileCoverage.hpp"
 #include "Plugin/Exporter/ModuleCoverage.hpp"
-
 #include "Exporter/CoberturaExporter.hpp"
 #include "Exporter/InvalidOutputFileException.hpp"
 #include "tools/Tool.hpp"
-
 #include "TestHelper/TemporaryPath.hpp"
 
 namespace fs = std::filesystem;

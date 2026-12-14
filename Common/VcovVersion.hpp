@@ -28,21 +28,6 @@
 // You should have received a copy of the GNU General Public License
 // along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
-#include "ExceptionBase.hpp"
-#include "Tool.hpp"
-#include "CommonPCH.h"
+#pragma once
 
-namespace Tools
-{
-    //-------------------------------------------------------------------------
-    ExceptionBase::ExceptionBase(const std::wstring& message)
-        : std::exception(ToLocalString(message).c_str())
-    {
-    }
-
-    //-------------------------------------------------------------------------
-    std::wstring GetFilename(const char* path)
-    {
-        return std::filesystem::path{ path }.filename().wstring();
-    }
-} // namespace Tools
+#define VCOV_VERSION "0.9.10.0"

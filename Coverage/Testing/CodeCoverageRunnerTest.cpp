@@ -87,7 +87,7 @@ namespace CppCoverageTest
         {
             error_ = boost::make_shared<std::ostringstream>();
 
-            Tools::EnableLogger(true);
+            EnableLogger(true);
             Tools::SetLoggerMinSeverity(logging::trivial::error);
             Tools::InitLoggerOstream(error_);
         }
@@ -95,7 +95,7 @@ namespace CppCoverageTest
         //---------------------------------------------------------------------
         void TearDown() override
         {
-            Tools::EnableLogger(false);
+            EnableLogger(false);
         }
 
         //---------------------------------------------------------------------

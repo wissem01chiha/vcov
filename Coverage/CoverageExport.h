@@ -32,10 +32,14 @@
 
 #include "VcovConfig.h"
 
+#if BUILD_SHARED_LIBS
 #ifdef VCOV_COVERAGEEXPORT
 #define VCOV_COVERAGEEXPORT_DLL __declspec(dllexport)
 #else
 #define VCOV_COVERAGEEXPORT_DLL __declspec(dllimport)
+#endif
+#else
+#define VCOV_COVERAGEEXPORT_DLL
 #endif
 
 #pragma warning(disable : 4251)

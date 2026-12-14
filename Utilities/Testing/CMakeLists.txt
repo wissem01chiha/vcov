@@ -1,10 +1,14 @@
 set(classes
     SpecialLineInfo.cpp
+    TemporaryPath.cpp
 )
-if(BUILD_SHARED_LIBS)
-    add_library(Testing SHARED)
-else()
-    add_library(Testing STATIC)
-endif()
-target_sources(Testing PRIVATE ${classes})
-add_library(vcov::Testing ALIAS Testing)
+
+set(headers 
+    SpecialLineInfo.hpp
+    TemporaryPath.hpp
+    FileWithSpecialChars.hpp
+)
+vcov_module_add_module(Testing CLASSES ${classes} HEADERS ${headers})
+vcov_module_add_dependencies(Testing
+    DEPENDENCIES 
+        Tools)

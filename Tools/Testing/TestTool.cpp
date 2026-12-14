@@ -15,7 +15,7 @@
 // along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
 #include "Tool.hpp"
-#include "CommonPCH.h"
+#include "ToolsPCH.h"
 
 namespace Tools
 {

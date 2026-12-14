@@ -27,3 +27,51 @@
 //
 // You should have received a copy of the GNU General Public License
 // along with this program.  If not, see <http://www.gnu.org/licenses/>.
+
+#pragma once
+
+#include "VcovConfig.h"
+
+// Exclude rarely-used stuff from Windows headers
+#define WIN32_LEAN_AND_MEAN
+// Windows Header Files:
+#include <windows.h>
+
+// STL Headers
+#include <filesystem>
+#include <memory>
+#include <string>
+#include <fstream>
+#include <tchar.h>
+#include <vector>
+#include <iosfwd>
+#include <exception>
+#include <sstream>
+#include <string>
+#include <set>
+#include <codecvt>
+#include <system_error>
+#include <iostream>
+#include <functional>
+#include <ctime>
+#include <random>
+#include <DbgHelp.h>
+
+// Boost Headers
+#include <boost/log/sources/global_logger_storage.hpp>
+#include <boost/log/trivial.hpp>
+#include <boost/optional/optional_fwd.hpp>
+#include <boost/locale.hpp>
+#include <boost/log/expressions.hpp>
+#include <boost/log/support/date_time.hpp>
+#include <boost/log/utility/setup/common_attributes.hpp>
+#include <boost/log/utility/setup/console.hpp>
+#include <boost/log/utility/setup/file.hpp>
+#include <boost/optional/optional.hpp>
+#include <boost/algorithm/string.hpp>
+#include <boost/iostreams/device/mapped_file.hpp>
+
+#if VCOV_BUILD_TESTS
+#include <gmock/gmock.h>
+#include <gtest/gtest.h>
+#endif

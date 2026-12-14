@@ -30,8 +30,8 @@
 
 #pragma once
 
-#include "CommonExport.h"
-#include "CommonPCH.h"
+#include "ToolsExport.h"
+#include "ToolsPCH.h"
 
 #pragma warning(push)
 // #pragma warning(disable: 4275) // warning C4275: non dll-interface class
@@ -40,13 +40,13 @@
 namespace Tools
 {
 
-    class VCOV_COMMONEXPORT_DLL ExceptionBase : public std::exception
+    class VCOV_TOOLSEXPORT_DLL ExceptionBase : public std::exception
     {
       protected:
         ExceptionBase(const std::wstring& message);
     };
 
-    VCOV_COMMONEXPORT_DLL std::wstring GetFilename(const char*);
+   VCOV_TOOLSEXPORT_DLL  std::wstring GetFilename(const char*);
 } // namespace Tools
 
 #pragma warning(pop)

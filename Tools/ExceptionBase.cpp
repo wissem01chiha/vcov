@@ -28,29 +28,21 @@
 // You should have received a copy of the GNU General Public License
 // along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
-#pragma once
+#include "ExceptionBase.hpp"
+#include "Tool.hpp"
+#include "ToolsPCH.h"
 
-#include "CommonExport.h"
-#include "CommonPCH.h"
-#include "TemporaryPathOption.hpp"
-
-namespace Testing
+namespace Tools
 {
-    class VCOV_COMMONEXPORT_DLL TemporaryPath
+    //-------------------------------------------------------------------------
+    ExceptionBase::ExceptionBase(const std::wstring& message)
+        : std::exception(ToLocalString(message).c_str())
     {
-      public:
-        explicit TemporaryPath(TemporaryPathOption = TemporaryPathOption::DoNotCreate);
-        ~TemporaryPath();
+    }
 
-        operator const std::filesystem::path&() const;
-        const std::filesystem::path& GetPath() const;
-        const std::filesystem::path* operator->() const;
-
-      private:
-        TemporaryPath(const TemporaryPath&)            = delete;
-        TemporaryPath& operator=(const TemporaryPath&) = delete;
-
-      private:
-        std::filesystem::path path_;
-    };
-} // namespace Testing
+    //-------------------------------------------------------------------------
+    std::wstring GetFilename(const char* path)
+    {
+        return std::filesystem::path{ path }.filename().wstring();
+    }
+} // namespace Tools

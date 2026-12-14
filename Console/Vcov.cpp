@@ -28,7 +28,7 @@
 // You should have received a copy of the GNU General Public License
 // along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
-#include "OpenCppCoverage.hpp"
+#include "Vcov.hpp"
 #include "BinaryExporter.hpp"
 #include "CoberturaExporter.hpp"
 #include "CodeCoverageRunner.hpp"
@@ -52,7 +52,7 @@
 namespace cov     = CppCoverage;
 namespace logging = boost::log;
 
-namespace OpenCppCoverage
+namespace Vcov
 {
     namespace
     {
@@ -153,8 +153,8 @@ namespace OpenCppCoverage
                 break;
             }
 
-            Tools::InitConsoleAndFileLog(L"LastCoverageResults.log");
-            Tools::SetLoggerMinSeverity(logLevel);
+            InitConsoleAndFileLog(L"LastCoverageResults.log");
+            SetLoggerMinSeverity(logLevel);
         }
 
         //-----------------------------------------------------------------------------
@@ -237,7 +237,7 @@ namespace OpenCppCoverage
         {
             try
             {
-                status = ::OpenCppCoverage::Run(*options, exporterPluginManager, warningManager);
+                status = ::Vcov::Run(*options, exporterPluginManager, warningManager);
             }
             catch (const std::exception& e)
             {
@@ -258,4 +258,4 @@ namespace OpenCppCoverage
 
         return status;
     }
-} // namespace OpenCppCoverage
+} // namespace Vcov

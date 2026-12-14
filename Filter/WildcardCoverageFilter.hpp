@@ -38,7 +38,7 @@ namespace CppCoverage
     class CoverageFilterSettings;
     class Patterns;
 
-    class VCOV_FILTEREXPORT_DLL WildcardCoverageFilter final 
+    class VCOV_FILTEREXPORT_DLL WildcardCoverageFilter final
     {
       public:
         explicit WildcardCoverageFilter(const CoverageFilterSettings&);

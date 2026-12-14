@@ -28,21 +28,10 @@
 // You should have received a copy of the GNU General Public License
 // along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
-#include <tchar.h>
-#include <windows.h>
-
-#include <iostream>
-#include <string>
-
-#include "TestCoverageOptimizedBuild/TestCoverageOptimizedBuild.hpp"
-#include "TestCoverageSharedLib/TestCoverageSharedLib.hpp"
-
-#include "FileWithSpecialChar���.hpp"
+#include "TestingPCH.h"
+#include "FileWithSpecialChars.hpp"
 #include "SpecialLineInfo.hpp"
-#include "TestBasic.hpp"
 #include "TestCoverageConsole.hpp"
-#include "TestDiff.hpp"
-#include "TestThread.hpp"
 
 namespace
 {

@@ -1,8 +1,8 @@
 set(classes
-    OpenCppCoverage.cpp
+    Vcov.cpp
 )
 set(headers
-    OpenCppCoverage.hpp
+    Vcov.hpp
     ConsoleExport.h
 )
 
@@ -30,7 +30,12 @@ vcov_module_add_dependencies(Console
         Binary
         Html
 )
-vcov_module_add_test(Console)
+vcov_module_add_testing()
+if(VCOV_BUILD_TESTS)
+    vcov_module_add_dependencies(Console
+        DEPENDENCIES 
+            Testing)
+endif()
 
 add_executable(vcov  main.cpp)
 target_link_libraries(vcov PRIVATE Console 

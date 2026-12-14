@@ -45,6 +45,8 @@ set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
+set(VCPKG_INSTALL_OPTIONS "--x-no-default-message")
+
 list(APPEND CMAKE_MODULE_PATH "${CMAKE_CURRENT_SOURCE_DIR}/CMake")
 
 include(Option)
@@ -52,14 +54,10 @@ include(Option)
 vcov_option(VCOV_BUILD_TESTS "Build unit tests" ON)
 vcov_option(VCOV_BUILD_EXAMPLES "Build example programs" OFF)
 vcov_option(VCOV_INSTALL "Enable installation targets" ON)
-vcov_option(BUILD_SHARED_LIBS "Build shared libraries" ON)
-vcov_option(VCOV_ASAN "Enable AddressSanitizer (ASan)" OFF)
-vcov_option(VCOV_MSAN "Enable MemorySanitizer (MSan)" OFF)
-vcov_option(VCOV_UBSAN "Enable UndefinedBehaviorSanitizer (UBSan)" OFF)
+vcov_option(BUILD_SHARED_LIBS "Build shared libraries" OFF)
 vcov_option(VCOV_CCACHE "Use Ccache when available" ON)
 
 include(Module)
-include(Sanitizer)
 if(VCOV_BUILD_TESTS)
     include(CTest)
     include(Testing)
@@ -94,6 +92,8 @@ find_package(Poco REQUIRED COMPONENTS Foundation)
 configure_file(${CMAKE_CURRENT_SOURCE_DIR}/VcovConfig.h.in 
     ${CMAKE_CURRENT_BINARY_DIR}/VcovConfig.h
 )
+
+add_subdirectory(Tools)
 
 if(VCOV_BUILD_TESTS)
     add_subdirectory(Utilities/Testing) 
@@ -134,6 +134,7 @@ message(STATUS "CMake Generator:   ${CMAKE_GENERATOR}")
 message(STATUS "Build Tests:       ${VCOV_BUILD_TESTS}")
 message(STATUS "Build Examples:    ${VCOV_BUILD_EXAMPLES}")
 message(STATUS "Shared Libraries:  ${BUILD_SHARED_LIBS}")
+message(STATUS "Ccache:            ${VCOV_CCACHE}")
 message(STATUS "Install:           ${VCOV_INSTALL}")
 message(STATUS "Install Prefix:    ${CMAKE_INSTALL_PREFIX}")
 message(STATUS "=====================================================================")

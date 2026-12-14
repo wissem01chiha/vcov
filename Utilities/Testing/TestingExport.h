@@ -30,45 +30,16 @@
 
 #pragma once
 
-#include "CommonExport.h"
-#include "CommonPCH.h"
+#include "VcovConfig.h"
 
-#define TARGET_FILE_NAME std::filesystem::u8path("../../bin/Debug/OpenCppCoverage.exe");
+#if BUILD_SHARED_LIBS
+#ifdef VCOV_TESTINGEXPORT
+#define VCOV_TESTINGEXPORT_DLL __declspec(dllexport)
+#else
+#define VCOV_TESTINGEXPORT_DLL __declspec(dllimport)
+#endif
+#else
+#define VCOV_TESTINGEXPORT_DLL
+#endif
 
-extern "C"
-{
-    void VCOV_COMMONEXPORT_DLL TestUnloadDll();
-}
-
-namespace Testing
-{
-    std::filesystem::path VCOV_COMMONEXPORT_DLL GetTestUnloadDllFilename();
-    std::filesystem::path VCOV_COMMONEXPORT_DLL GetOutputBinaryPath();
-
-    void VCOV_COMMONEXPORT_DLL CreateEmptyFile(const std::filesystem::path&);
-
-    std::string VCOV_COMMONEXPORT_DLL RunProcess(const std::filesystem::path&    program,
-                                                 const std::vector<std::string>& args);
-
-    std::filesystem::path VCOV_COMMONEXPORT_DLL GetVisualStudioPath();
-
-    //-------------------------------------------------------------------------
-    template <typename ExceptionType, typename Fct>
-    void AssertThrow(Fct fct, std::function<void(const ExceptionType&)> exceptionCheck)
-    {
-        try
-        {
-            fct();
-        }
-        catch (const ExceptionType& e)
-        {
-            exceptionCheck(e);
-            return;
-        }
-        catch (...)
-        {
-            throw std::runtime_error("Expected exception not raised.");
-        }
-        throw std::runtime_error("No exception raised.");
-    }
-} // namespace Testing
+#pragma warning(disable : 4251)

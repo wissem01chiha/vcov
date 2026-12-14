@@ -30,27 +30,27 @@
 
 #pragma once
 
-#include "CommonExport.h"
-#include "CommonPCH.h"
+#include "ToolsExport.h"
+#include "ToolsPCH.h"
 
 #define TARGET_FILE_NAME std::filesystem::u8path("../../bin/Debug/OpenCppCoverage.exe");
 
 extern "C"
 {
-    void VCOV_COMMONEXPORT_DLL TestUnloadDll();
+    void VCOV_TOOLSEXPORT_DLL TestUnloadDll();
 }
 
 namespace Testing
 {
-    std::filesystem::path VCOV_COMMONEXPORT_DLL GetTestUnloadDllFilename();
-    std::filesystem::path VCOV_COMMONEXPORT_DLL GetOutputBinaryPath();
+    std::filesystem::path VCOV_TOOLSEXPORT_DLL GetTestUnloadDllFilename();
+    std::filesystem::path VCOV_TOOLSEXPORT_DLL GetOutputBinaryPath();
 
-    void VCOV_COMMONEXPORT_DLL CreateEmptyFile(const std::filesystem::path&);
+    void VCOV_TOOLSEXPORT_DLL CreateEmptyFile(const std::filesystem::path&);
 
-    std::string VCOV_COMMONEXPORT_DLL RunProcess(const std::filesystem::path&    program,
-                                                 const std::vector<std::string>& args);
+    std::string VCOV_TOOLSEXPORT_DLL RunProcess(const std::filesystem::path&    program,
+                                                const std::vector<std::string>& args);
 
-    std::filesystem::path VCOV_COMMONEXPORT_DLL GetVisualStudioPath();
+    std::filesystem::path VCOV_TOOLSEXPORT_DLL GetVisualStudioPath();
 
     //-------------------------------------------------------------------------
     template <typename ExceptionType, typename Fct>

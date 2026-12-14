@@ -33,7 +33,7 @@
 #include "ConsolePCH.h"
 #include "ConsoleExport.h"
 
-namespace OpenCppCoverage
+namespace Vcov
 {
     const int FailureExitCode = 0x9F8C8E5C;
 
@@ -48,4 +48,4 @@ namespace OpenCppCoverage
         OpenCppCoverage(const OpenCppCoverage&)            = delete;
         OpenCppCoverage& operator=(const OpenCppCoverage&) = delete;
     };
-} // namespace OpenCppCoverage
+} // namespace Vcov

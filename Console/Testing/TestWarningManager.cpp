@@ -28,17 +28,12 @@
 // You should have received a copy of the GNU General Public License
 // along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
-#include <boost/algorithm/string/predicate.hpp>
-#include "CppCoverage/OptionsParser.hpp"
-#include "CppCoverage/ProgramOptions.hpp"
-#include "TestTools.hpp"
-#include "TestVcovConsole.hpp"
-#include "Tool.hpp"
+#include "Vcov.hpp"
 
 using CppCoverage::OptionsParser;
 using CppCoverage::ProgramOptions;
 
-namespace OpenCppCoverageTest
+namespace ConsoleTest
 {
     //-------------------------------------------------------------------------
     TEST(WarningManagerTests, CommandLineTooLong)
@@ -65,4 +60,4 @@ namespace OpenCppCoverageTest
         ASSERT_TRUE(
             boost::algorithm::contains(output, OptionsParser::GetTooLongCommandLineMessage()));
     }
-} // namespace OpenCppCoverageTest
+} // namespace ConsoleTest

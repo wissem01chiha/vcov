@@ -35,7 +35,7 @@
 
 namespace Tools
 {
-    class VCOV_COMMONEXPORT_DLL MappedFile final 
+    class VCOV_COMMONEXPORT_DLL MappedFile final
     {
       public:
         static std::unique_ptr<MappedFile> TryCreate(const std::filesystem::path&);

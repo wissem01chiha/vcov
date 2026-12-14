@@ -29,10 +29,7 @@
 // along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
 #include "TemporaryPath.hpp"
-#include "Tool.hpp"
 #include "Tools.hpp"
-#include "Log.hpp"
-
 
 namespace fs = std::filesystem;
 
@@ -50,13 +47,18 @@ namespace Testing
         do
         {
             path_ = fs::absolute(temp_directory / std::to_string(distribution(generator)));
-        } while (Tools::FileExists(path_));
+        } while (std::filesystem::exists(path_));
 
         if (temporaryPathOption == TemporaryPathOption::CreateAsFolder)
             fs::create_directories(path_);
         else if (temporaryPathOption == TemporaryPathOption::CreateAsFile)
             CreateEmptyFile(path_);
     }
+
+      BOOST_LOG_INLINE_GLOBAL_LOGGER_DEFAULT(
+    globalLogger, boost::log::sources::wseverity_logger<boost::log::trivial::severity_level>)
+
+    #define LOG_ERROR BOOST_LOG_SEV(globalLogger::get(), boost::log::trivial::error)
 
     //-------------------------------------------------------------------------
     TemporaryPath::~TemporaryPath()

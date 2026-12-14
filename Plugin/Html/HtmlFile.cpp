@@ -31,7 +31,7 @@
 #include "HtmlFile.hpp"
 
 #pragma warning(push)
-#pragma warning(disable: 4251)
+#pragma warning(disable : 4251)
 
 namespace Exporter
 {

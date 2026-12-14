@@ -78,4 +78,5 @@ namespace TestCoverageConsole
     const std::wstring TestUnloadReloadDll            = L"TestUnloadReloadDll";
     const std::wstring TestDiff                       = L"TestDiff";
     const std::wstring TestOptimizedBuild             = L"TestOptimizedBuild";
+
 } // namespace TestCoverageConsole
