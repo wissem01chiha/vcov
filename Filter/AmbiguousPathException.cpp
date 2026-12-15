@@ -30,7 +30,7 @@
 
 #include "AmbiguousPathException.hpp"
 
-namespace FileFilter
+namespace Filter
 {
     //-------------------------------------------------------------------------
     AmbiguousPathException::AmbiguousPathException(const std::filesystem::path& postFixPath,
@@ -58,4 +58,4 @@ namespace FileFilter
     {
         return secondPossiblePath_;
     }
-} // namespace FileFilter
+} // namespace Filter

@@ -33,11 +33,11 @@
 #include "DebugInformationEnumerator.hpp"
 #include "CoveragePCH.h"
 
-namespace FileFilter
+namespace Filter
 {
     class LineInfo;
     class ModuleInfo;
-} // namespace FileFilter
+} // namespace Filter
 
 namespace CppCoverage
 {
@@ -66,9 +66,9 @@ namespace CppCoverage
         void SetBreakPoint(const std::filesystem::path&, HANDLE hProcess, std::vector<DWORD64>&&,
                            const LineNumberByAddress&);
 
-        const FileFilter::ModuleInfo& GetModuleInfo() const;
+        const Filter::ModuleInfo& GetModuleInfo() const;
 
-        std::unique_ptr<FileFilter::ModuleInfo>           moduleInfo_;
+        std::unique_ptr<Filter::ModuleInfo>               moduleInfo_;
         const std::shared_ptr<BreakPoint>                 breakPoint_;
         const std::shared_ptr<ExecutedAddressManager>     executedAddressManager_;
         const std::shared_ptr<ICoverageFilterManager>     coverageFilterManager_;

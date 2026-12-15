@@ -13,7 +13,7 @@
 // You should have received a copy of the GNU General Public License
 // along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
-// Copyright (C) 2014 OpenCppCoverage
+// Copyright (C) 2014 Vcov
 //
 // This program is free software: you can redistribute it and/or modify
 // it under the terms of the GNU General Public License as published by
@@ -33,19 +33,20 @@
 #include "ConsolePCH.h"
 #include "ConsoleExport.h"
 
-namespace Vcov
+namespace Console
 {
     const int FailureExitCode = 0x9F8C8E5C;
 
-    class VCOV_CONSOLEEXPORT_DLL OpenCppCoverage
+    class VCOV_CONSOLEEXPORT_DLL Vcov
     {
       public:
-        OpenCppCoverage() = default;
+        Vcov() = default;
 
         int Run(int argc, const char** argv, std::wostream* emptyOptionsExplanation) const;
 
       private:
-        OpenCppCoverage(const OpenCppCoverage&)            = delete;
-        OpenCppCoverage& operator=(const OpenCppCoverage&) = delete;
+        Vcov(const Vcov&)            = delete;
+        Vcov& operator=(const Vcov&) = delete;
     };
-} // namespace Vcov
+
+} // namespace Console

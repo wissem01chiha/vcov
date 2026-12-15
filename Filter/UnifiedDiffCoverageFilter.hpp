@@ -34,7 +34,7 @@
 #include "PathMatcher.hpp"
 #include "FilterPCH.h"
 
-namespace FileFilter
+namespace Filter
 {
     class File;
 
@@ -63,4 +63,4 @@ namespace FileFilter
         File*                 lastFile_;
         PathMatcher           pathMatcher_;
     };
-} // namespace FileFilter
+} // namespace Filter

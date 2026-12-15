@@ -8,10 +8,10 @@ set(headers
 
 if(VCOV_BUILD_TESTS)
     list(APPEND classes
-        VcovTestTools.cpp
+        ConsoleTestTools.cpp
     )
     list(APPEND headers
-        VcovTestTools.hpp
+        ConsoleTestTools.hpp
     )
 endif()
 
@@ -30,12 +30,12 @@ vcov_module_add_dependencies(Console
         Binary
         Html
 )
-vcov_module_add_testing()
 if(VCOV_BUILD_TESTS)
     vcov_module_add_dependencies(Console
         DEPENDENCIES 
             Testing)
 endif()
+vcov_module_add_testing()
 
 add_executable(vcov  main.cpp)
 target_link_libraries(vcov PRIVATE Console 

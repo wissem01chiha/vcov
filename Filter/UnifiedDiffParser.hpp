@@ -33,7 +33,7 @@
 #include "FilterExport.h"
 #include "FilterPCH.h"
 
-namespace FileFilter
+namespace Filter
 {
     class File;
 
@@ -68,4 +68,4 @@ namespace FileFilter
         void FillUpdatedLines(const std::wstring& line, std::vector<File>& files,
                               Stream& stream) const;
     };
-} // namespace FileFilter
+} // namespace Filter

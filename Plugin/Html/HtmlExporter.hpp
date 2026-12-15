@@ -35,6 +35,7 @@
 #include "HtmlFileCoverageExporter.hpp"
 #include "IExporter.hpp"
 #include "TemplateHtmlExporter.hpp"
+#include "HtmlFolderStructure.hpp"
 #include "HtmlPCH.h"
 
 namespace Plugin
@@ -42,6 +43,7 @@ namespace Plugin
     class CoverageData;
     class FileCoverage;
     class ModuleCoverage;
+
 } // namespace Plugin
 
 namespace CppCoverage
@@ -54,37 +56,40 @@ namespace boost
     template <typename T> class optional;
 }
 
-namespace Exporter
+namespace Plugin
 {
-    class HtmlFolderStructure;
-
-    class VCOV_HTMLEXPORT_DLL HtmlExporter : public IExporter
+    namespace Html
     {
-      public:
-        static const std::wstring WarningExitCodeMessage;
 
-      public:
-        explicit HtmlExporter(const std::filesystem::path& templateFolder);
+        class VCOV_HTMLEXPORT_DLL HtmlExporter : public Exporter::IExporter
+        {
+          public:
+            static const std::wstring WarningExitCodeMessage;
 
-        std::filesystem::path GetDefaultPath(const std::wstring& prefix) const override;
-        void                  Export(const Plugin::CoverageData&,
-                                     const std::filesystem::path& outputFolder) override;
+          public:
+            explicit HtmlExporter(const std::filesystem::path& templateFolder);
 
-      private:
-        HtmlExporter(const HtmlExporter&)            = delete;
-        HtmlExporter& operator=(const HtmlExporter&) = delete;
+            std::filesystem::path GetDefaultPath(const std::wstring& prefix) const override;
+            void                  Export(const Plugin::CoverageData&,
+                                         const std::filesystem::path& outputFolder) override;
 
-        boost::optional<std::filesystem::path>
-        ExportFile(const HtmlFolderStructure&  htmlFolderStructure,
-                   const Plugin::FileCoverage& fileCoverage) const;
+          private:
+            HtmlExporter(const HtmlExporter&)            = delete;
+            HtmlExporter& operator=(const HtmlExporter&) = delete;
 
-        void ExportFiles(CppCoverage::CoverageRateComputer&, const Plugin::ModuleCoverage& module,
-                         const HtmlFolderStructure&     htmlFolderStructure,
-                         ctemplate::TemplateDictionary& moduleTemplateDictionary);
+            boost::optional<std::filesystem::path>
+            ExportFile(const HtmlFolderStructure&  htmlFolderStructure,
+                       const Plugin::FileCoverage& fileCoverage) const;
 
-      private:
-        TemplateHtmlExporter     exporter_;
-        HtmlFileCoverageExporter fileCoverageExporter_;
-        std::filesystem::path    templateFolder_;
-    };
-} // namespace Exporter
+            void ExportFiles(CppCoverage::CoverageRateComputer&,
+                             const Plugin::ModuleCoverage&  module,
+                             const HtmlFolderStructure&     htmlFolderStructure,
+                             ctemplate::TemplateDictionary& moduleTemplateDictionary);
+
+          private:
+            TemplateHtmlExporter     exporter_;
+            HtmlFileCoverageExporter fileCoverageExporter_;
+            std::filesystem::path    templateFolder_;
+        };
+    } // namespace  Html
+};    // namespace Plugin

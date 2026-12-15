@@ -43,122 +43,127 @@
 
 namespace cov = CppCoverage;
 
-namespace Exporter
+namespace Plugin
 {
-    //-------------------------------------------------------------------------
-    std::wstring GetMainMessage(const Plugin::CoverageData& coverageData)
+    namespace Html
     {
-        auto exitCode = coverageData.GetExitCode();
 
-        if (exitCode)
-            return HtmlExporter::WarningExitCodeMessage + std::to_wstring(exitCode);
-        return L"";
-    }
-
-    //-------------------------------------------------------------------------
-    const std::wstring HtmlExporter::WarningExitCodeMessage =
-        L"Warning: Your program has exited with error code: ";
-
-    //-------------------------------------------------------------------------
-    HtmlExporter::HtmlExporter(const fs::path& templateFolder)
-        : exporter_(templateFolder / "MainTemplate.html", templateFolder / "SourceTemplate.html"),
-          fileCoverageExporter_(), templateFolder_(templateFolder)
-    {
-    }
-
-    //-------------------------------------------------------------------------
-    std::filesystem::path HtmlExporter::GetDefaultPath(const std::wstring&) const
-    {
-        auto               now      = std::time(nullptr);
-        auto               localNow = std::localtime(&now);
-        std::ostringstream ostr;
-
-        ostr << "CoverageReport-" << std::put_time(localNow, "%Y-%m-%d-%Hh%Mm%Ss");
-
-        return ostr.str();
-    }
-
-    //-------------------------------------------------------------------------
-    void HtmlExporter::Export(const Plugin::CoverageData&  coverageData,
-                              const std::filesystem::path& outputFolderPrefix)
-    {
-        HtmlFolderStructure       htmlFolderStructure{ templateFolder_ };
-        cov::CoverageRateComputer coverageRateComputer{ coverageData };
-
-        auto mainMessage = GetMainMessage(coverageData);
-
-        auto projectDictionary =
-            exporter_.CreateTemplateDictionary(coverageData.GetName(), mainMessage);
-        auto outputFolder = htmlFolderStructure.CreateCurrentRoot(outputFolderPrefix);
-
-        exporter_.AddModuleSectionToDictionary(coverageData.GetName(),
-                                               coverageRateComputer.GetCoverageRate(), true,
-                                               nullptr, *projectDictionary);
-
-        for (const auto& module : coverageRateComputer.SortModulesByCoverageRate())
+        //-------------------------------------------------------------------------
+        std::wstring GetMainMessage(const Plugin::CoverageData& coverageData)
         {
-            const auto& moduleCoverageRate = coverageRateComputer.GetCoverageRate(*module);
+            auto exitCode = coverageData.GetExitCode();
 
-            if (moduleCoverageRate.GetTotalLinesCount())
+            if (exitCode)
+                return HtmlExporter::WarningExitCodeMessage + std::to_wstring(exitCode);
+            return L"";
+        }
+
+        //-------------------------------------------------------------------------
+        const std::wstring HtmlExporter::WarningExitCodeMessage =
+            L"Warning: Your program has exited with error code: ";
+
+        //-------------------------------------------------------------------------
+        HtmlExporter::HtmlExporter(const fs::path& templateFolder)
+            : exporter_(templateFolder / "MainTemplate.html",
+                        templateFolder / "SourceTemplate.html"),
+              fileCoverageExporter_(), templateFolder_(templateFolder)
+        {
+        }
+
+        //-------------------------------------------------------------------------
+        std::filesystem::path HtmlExporter::GetDefaultPath(const std::wstring&) const
+        {
+            auto               now      = std::time(nullptr);
+            auto               localNow = std::localtime(&now);
+            std::ostringstream ostr;
+
+            ostr << "CoverageReport-" << std::put_time(localNow, "%Y-%m-%d-%Hh%Mm%Ss");
+
+            return ostr.str();
+        }
+
+        //-------------------------------------------------------------------------
+        void HtmlExporter::Export(const Plugin::CoverageData&  coverageData,
+                                  const std::filesystem::path& outputFolderPrefix)
+        {
+            HtmlFolderStructure       htmlFolderStructure{ templateFolder_ };
+            cov::CoverageRateComputer coverageRateComputer{ coverageData };
+
+            auto mainMessage = GetMainMessage(coverageData);
+
+            auto projectDictionary =
+                exporter_.CreateTemplateDictionary(coverageData.GetName(), mainMessage);
+            auto outputFolder = htmlFolderStructure.CreateCurrentRoot(outputFolderPrefix);
+
+            exporter_.AddModuleSectionToDictionary(coverageData.GetName(),
+                                                   coverageRateComputer.GetCoverageRate(), true,
+                                                   nullptr, *projectDictionary);
+
+            for (const auto& module : coverageRateComputer.SortModulesByCoverageRate())
             {
-                const auto& modulePath     = module->GetPath();
-                auto        moduleFilename = module->GetPath().filename();
-                auto        moduleTemplateDictionary =
-                    exporter_.CreateTemplateDictionary(moduleFilename.wstring(), L"");
+                const auto& moduleCoverageRate = coverageRateComputer.GetCoverageRate(*module);
 
-                auto htmlModulePath = htmlFolderStructure.CreateCurrentModule(modulePath);
-                ExportFiles(coverageRateComputer, *module, htmlFolderStructure,
-                            *moduleTemplateDictionary);
+                if (moduleCoverageRate.GetTotalLinesCount())
+                {
+                    const auto& modulePath     = module->GetPath();
+                    auto        moduleFilename = module->GetPath().filename();
+                    auto        moduleTemplateDictionary =
+                        exporter_.CreateTemplateDictionary(moduleFilename.wstring(), L"");
 
-                exporter_.GenerateModuleTemplate(*moduleTemplateDictionary,
-                                                 htmlModulePath.GetAbsolutePath());
-                exporter_.AddModuleSectionToDictionary(module->GetPath(), moduleCoverageRate, false,
-                                                       &htmlModulePath.GetRelativeLinkPath(),
-                                                       *projectDictionary);
+                    auto htmlModulePath = htmlFolderStructure.CreateCurrentModule(modulePath);
+                    ExportFiles(coverageRateComputer, *module, htmlFolderStructure,
+                                *moduleTemplateDictionary);
+
+                    exporter_.GenerateModuleTemplate(*moduleTemplateDictionary,
+                                                     htmlModulePath.GetAbsolutePath());
+                    exporter_.AddModuleSectionToDictionary(
+                        module->GetPath(), moduleCoverageRate, false,
+                        &htmlModulePath.GetRelativeLinkPath(), *projectDictionary);
+                }
+            }
+
+            exporter_.GenerateProjectTemplate(*projectDictionary, outputFolder / L"index.html");
+            Tools::ShowOutputMessage(L"Coverage generated in Folder ", outputFolder);
+        }
+
+        //---------------------------------------------------------------------
+        void HtmlExporter::ExportFiles(cov::CoverageRateComputer&     coverageRateComputer,
+                                       const Plugin::ModuleCoverage&  module,
+                                       const HtmlFolderStructure&     htmlFolderStructure,
+                                       ctemplate::TemplateDictionary& moduleTemplateDictionary)
+        {
+            exporter_.AddFileSectionToDictionary(module.GetPath(),
+                                                 coverageRateComputer.GetCoverageRate(module), true,
+                                                 nullptr, moduleTemplateDictionary);
+
+            for (const auto& file : coverageRateComputer.SortFilesByCoverageRate(module))
+            {
+                const auto& fileCoverageRate = coverageRateComputer.GetCoverageRate(*file);
+                boost::optional<fs::path> generatedOutput = ExportFile(htmlFolderStructure, *file);
+                exporter_.AddFileSectionToDictionary(file->GetPath(), fileCoverageRate, false,
+                                                     generatedOutput.get_ptr(),
+                                                     moduleTemplateDictionary);
             }
         }
 
-        exporter_.GenerateProjectTemplate(*projectDictionary, outputFolder / L"index.html");
-        Tools::ShowOutputMessage(L"Coverage generated in Folder ", outputFolder);
-    }
-
-    //---------------------------------------------------------------------
-    void HtmlExporter::ExportFiles(cov::CoverageRateComputer&     coverageRateComputer,
-                                   const Plugin::ModuleCoverage&  module,
-                                   const HtmlFolderStructure&     htmlFolderStructure,
-                                   ctemplate::TemplateDictionary& moduleTemplateDictionary)
-    {
-        exporter_.AddFileSectionToDictionary(module.GetPath(),
-                                             coverageRateComputer.GetCoverageRate(module), true,
-                                             nullptr, moduleTemplateDictionary);
-
-        for (const auto& file : coverageRateComputer.SortFilesByCoverageRate(module))
+        //---------------------------------------------------------------------
+        boost::optional<fs::path>
+        HtmlExporter::ExportFile(const HtmlFolderStructure&  htmlFolderStructure,
+                                 const Plugin::FileCoverage& fileCoverage) const
         {
-            const auto& fileCoverageRate              = coverageRateComputer.GetCoverageRate(*file);
-            boost::optional<fs::path> generatedOutput = ExportFile(htmlFolderStructure, *file);
-            exporter_.AddFileSectionToDictionary(file->GetPath(), fileCoverageRate, false,
-                                                 generatedOutput.get_ptr(),
-                                                 moduleTemplateDictionary);
+            auto htmlFilePath = htmlFolderStructure.GetHtmlFilePath(fileCoverage.GetPath());
+            std::wostringstream ostr;
+
+            if (!Tools::FileExists(fileCoverage.GetPath()))
+                return boost::optional<fs::path>();
+
+            auto enableCodePrettify = fileCoverageExporter_.Export(fileCoverage, ostr);
+
+            auto title = fileCoverage.GetPath().filename().wstring();
+            exporter_.GenerateSourceTemplate(title, ostr.str(), enableCodePrettify,
+                                             htmlFilePath.GetAbsolutePath());
+
+            return htmlFilePath.GetRelativeLinkPath();
         }
-    }
-
-    //---------------------------------------------------------------------
-    boost::optional<fs::path>
-    HtmlExporter::ExportFile(const HtmlFolderStructure&  htmlFolderStructure,
-                             const Plugin::FileCoverage& fileCoverage) const
-    {
-        auto htmlFilePath = htmlFolderStructure.GetHtmlFilePath(fileCoverage.GetPath());
-        std::wostringstream ostr;
-
-        if (!Tools::FileExists(fileCoverage.GetPath()))
-            return boost::optional<fs::path>();
-
-        auto enableCodePrettify = fileCoverageExporter_.Export(fileCoverage, ostr);
-
-        auto title = fileCoverage.GetPath().filename().wstring();
-        exporter_.GenerateSourceTemplate(title, ostr.str(), enableCodePrettify,
-                                         htmlFilePath.GetAbsolutePath());
-
-        return htmlFilePath.GetRelativeLinkPath();
-    }
-} // namespace Exporter
+    } // namespace  Html
+};    // namespace Plugin

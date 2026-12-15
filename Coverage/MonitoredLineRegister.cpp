@@ -112,7 +112,7 @@ namespace CppCoverage
 
         executedAddressManager_->AddModule(modulePath.wstring(), baseOfImage);
 
-        moduleInfo_ = std::make_unique<FileFilter::ModuleInfo>(hProcess, modulePath, baseOfImage);
+        moduleInfo_ = std::make_unique<Filter::ModuleInfo>(hProcess, modulePath, baseOfImage);
 
         return debugInformationEnumerator_->Enumerate(modulePath, *this);
     }
@@ -129,15 +129,15 @@ namespace CppCoverage
     void MonitoredLineRegister::OnSourceFile(const std::filesystem::path& path,
                                              const std::vector<Line>&     lines)
     {
-        std::vector<FileFilter::LineInfo> lineInfos;
+        std::vector<Filter::LineInfo> lineInfos;
 
         for (const auto& line : lines)
         {
             lineInfos.emplace_back(line.lineNumber_, line.virtualAddress_, line.symbolIndex_);
         }
 
-        FileFilter::FileInfo fileInfo{ path, std::move(lineInfos) };
-        const auto&          moduleInfo = GetModuleInfo();
+        Filter::FileInfo fileInfo{ path, std::move(lineInfos) };
+        const auto&      moduleInfo = GetModuleInfo();
 
         std::vector<DWORD64> addresses;
         LineNumberByAddress  lineNumberByAddress;
@@ -186,7 +186,7 @@ namespace CppCoverage
     }
 
     //--------------------------------------------------------------------------
-    const FileFilter::ModuleInfo& MonitoredLineRegister::GetModuleInfo() const
+    const Filter::ModuleInfo& MonitoredLineRegister::GetModuleInfo() const
     {
         if (!moduleInfo_)
             THROW("moduleInfo_ is null.");

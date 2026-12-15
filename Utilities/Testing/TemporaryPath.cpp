@@ -55,10 +55,10 @@ namespace Testing
             CreateEmptyFile(path_);
     }
 
-      BOOST_LOG_INLINE_GLOBAL_LOGGER_DEFAULT(
-    globalLogger, boost::log::sources::wseverity_logger<boost::log::trivial::severity_level>)
+    BOOST_LOG_INLINE_GLOBAL_LOGGER_DEFAULT(
+        globalLogger, boost::log::sources::wseverity_logger<boost::log::trivial::severity_level>)
 
-    #define LOG_ERROR BOOST_LOG_SEV(globalLogger::get(), boost::log::trivial::error)
+#define LOG_ERROR BOOST_LOG_SEV(globalLogger::get(), boost::log::trivial::error)
 
     //-------------------------------------------------------------------------
     TemporaryPath::~TemporaryPath()

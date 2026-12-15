@@ -33,7 +33,7 @@
 #include "ConsolePCH.h"
 #include "Vcov.hpp"
 
-// CppCoverageConsole.cpp : Defines the entry point for the console application.
+// main.cpp : Defines the entry point for the console application.
 
 //-----------------------------------------------------------------------------
 int main(int argc, const char* argv[])
@@ -42,9 +42,9 @@ int main(int argc, const char* argv[])
 
     try
     {
-        Vcov::OpenCppCoverage openCppCoverage;
+        Console::Vcov vcov;
 
-        return openCppCoverage.Run(argc, argv, &std::wcerr);
+        return vcov.Run(argc, argv, &std::wcerr);
     }
     catch (const std::exception& e)
     {
@@ -55,5 +55,5 @@ int main(int argc, const char* argv[])
         std::cerr << "Unknown error" << std::endl;
     }
 
-    return Vcov::FailureExitCode;
+    return Console::FailureExitCode;
 }

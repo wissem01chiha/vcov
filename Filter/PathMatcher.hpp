@@ -33,7 +33,7 @@
 #include "FilterExport.h"
 #include "FilterPCH.h"
 
-namespace FileFilter
+namespace Filter
 {
     class File;
 
@@ -61,4 +61,4 @@ namespace FileFilter
 
         std::unique_ptr<IPathMatcherEngine> pathMatcherEngine_;
     };
-} // namespace FileFilter
+} // namespace Filter

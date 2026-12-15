@@ -32,7 +32,7 @@
 
 #include "FilterPCH.h"
 
-namespace FileFilter
+namespace Filter
 {
     class LineInfo
     {
@@ -47,4 +47,4 @@ namespace FileFilter
         const ULONG   symbolIndex_;
         const DWORD64 virtualAddress_;
     };
-} // namespace FileFilter
+} // namespace Filter

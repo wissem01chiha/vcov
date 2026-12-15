@@ -34,7 +34,7 @@
 #include "Log.hpp"
 #include "UnifiedDiffParserException.hpp"
 
-namespace FileFilter
+namespace Filter
 {
     namespace
     {
@@ -254,4 +254,4 @@ namespace FileFilter
         ostr << message;
         throw UnifiedDiffParserException(ostr.str());
     }
-} // namespace FileFilter
+} // namespace Filter

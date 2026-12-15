@@ -29,11 +29,13 @@
 // along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
 #include "Vcov.hpp"
+#include "ProgramOptions.hpp"
+#include "ConsoleTestTools.hpp"
 
 using CppCoverage::OptionsParser;
 using CppCoverage::ProgramOptions;
 
-namespace ConsoleTest
+namespace VcovTest
 {
     //-------------------------------------------------------------------------
     TEST(WarningManagerTests, CommandLineTooLong)
@@ -60,4 +62,4 @@ namespace ConsoleTest
         ASSERT_TRUE(
             boost::algorithm::contains(output, OptionsParser::GetTooLongCommandLineMessage()));
     }
-} // namespace ConsoleTest
+} // namespace VcovTest

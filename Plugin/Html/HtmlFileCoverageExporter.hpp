@@ -38,30 +38,34 @@ namespace Plugin
     class FileCoverage;
 }
 
-namespace Exporter
+namespace Plugin
 {
-    class VCOV_HTMLEXPORT_DLL HtmlFileCoverageExporter
+    namespace Html
     {
-      public:
-        static const std::wstring StyleBackgroundColorExecuted;
-        static const std::wstring StyleBackgroundColorUnexecuted;
-        static const std::wstring EndStyle;
 
-      public:
-        HtmlFileCoverageExporter(int maxSourceLineCount             = 8000,
-                                 int maxSourceLineStyleChangesCount = 1000,
-                                 int maxStyleChangesCount           = 2000);
+        class VCOV_HTMLEXPORT_DLL HtmlFileCoverageExporter
+        {
+          public:
+            static const std::wstring StyleBackgroundColorExecuted;
+            static const std::wstring StyleBackgroundColorUnexecuted;
+            static const std::wstring EndStyle;
 
-        bool Export(const Plugin::FileCoverage&, std::wostream& output) const;
+          public:
+            HtmlFileCoverageExporter(int maxSourceLineCount             = 8000,
+                                     int maxSourceLineStyleChangesCount = 1000,
+                                     int maxStyleChangesCount           = 2000);
 
-        bool MustEnableCodePrettify(int lineCount, int styleChangedCount) const;
+            bool Export(const Plugin::FileCoverage&, std::wostream& output) const;
 
-      private:
-        HtmlFileCoverageExporter(const HtmlFileCoverageExporter&)            = delete;
-        HtmlFileCoverageExporter& operator=(const HtmlFileCoverageExporter&) = delete;
+            bool MustEnableCodePrettify(int lineCount, int styleChangedCount) const;
 
-        int maxSourceLineCount_;
-        int maxSourceLineStyleChangesCount_;
-        int maxStyleChangesCount_;
-    };
-} // namespace Exporter
+          private:
+            HtmlFileCoverageExporter(const HtmlFileCoverageExporter&)            = delete;
+            HtmlFileCoverageExporter& operator=(const HtmlFileCoverageExporter&) = delete;
+
+            int maxSourceLineCount_;
+            int maxSourceLineStyleChangesCount_;
+            int maxStyleChangesCount_;
+        };
+    } // namespace  Html
+};    // namespace Plugin

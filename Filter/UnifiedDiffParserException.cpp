@@ -33,7 +33,7 @@
 #include "FilterPCH.h"
 #include "UnifiedDiffParser.hpp"
 
-namespace FileFilter
+namespace Filter
 {
     //-------------------------------------------------------------------------
     const std::wstring UnifiedDiffParserException::ErrorContextHunks =
@@ -53,4 +53,4 @@ namespace FileFilter
         : std::runtime_error(Tools::ToLocalString(message))
     {
     }
-} // namespace FileFilter
+} // namespace Filter

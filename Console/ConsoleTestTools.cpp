@@ -28,10 +28,7 @@
 // You should have received a copy of the GNU General Public License
 // along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
-#include "VcovTestTools.hpp"
-#include <Poco/Pipe.h>
-#include <Poco/PipeStream.h>
-#include <Poco/Process.h>
+#include "ConsoleTestTools.hpp"
 #include "ExportOptionParser.hpp"
 #include "OptionsParser.hpp"
 #include "ProgramOptions.hpp"

@@ -33,21 +33,25 @@
 #include "HtmlExport.h"
 #include "HtmlPCH.h"
 
-namespace Exporter
+namespace Plugin
 {
-    class VCOV_HTMLEXPORT_DLL HtmlFile
+    namespace Html
     {
-      public:
-        HtmlFile(std::filesystem::path absolutePath, std::filesystem::path relativeLinkPath);
-        HtmlFile(const HtmlFile&) = default;
 
-        const std::filesystem::path& GetAbsolutePath() const;
-        const std::filesystem::path& GetRelativeLinkPath() const;
+        class VCOV_HTMLEXPORT_DLL HtmlFile
+        {
+          public:
+            HtmlFile(std::filesystem::path absolutePath, std::filesystem::path relativeLinkPath);
+            HtmlFile(const HtmlFile&) = default;
 
-      private:
-        HtmlFile& operator=(const HtmlFile&) = delete;
+            const std::filesystem::path& GetAbsolutePath() const;
+            const std::filesystem::path& GetRelativeLinkPath() const;
 
-        std::filesystem::path absolutePath_;
-        std::filesystem::path relativeLinkPath_;
-    };
-} // namespace Exporter
+          private:
+            HtmlFile& operator=(const HtmlFile&) = delete;
+
+            std::filesystem::path absolutePath_;
+            std::filesystem::path relativeLinkPath_;
+        };
+    } // namespace  Html
+};    // namespace Plugin

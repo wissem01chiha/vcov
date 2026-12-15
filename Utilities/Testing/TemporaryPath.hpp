@@ -36,7 +36,7 @@
 
 namespace Testing
 {
-    class  VCOV_TESTINGEXPORT_DLL TemporaryPath
+    class VCOV_TESTINGEXPORT_DLL TemporaryPath
     {
       public:
         explicit TemporaryPath(TemporaryPathOption = TemporaryPathOption::DoNotCreate);

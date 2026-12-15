@@ -34,7 +34,7 @@
 #include "FilterExport.h"
 #include "IRelocationsExtractor.hpp"
 
-namespace FileFilter
+namespace Filter
 {
     class IRelocationsExtractor;
 
@@ -43,4 +43,4 @@ namespace FileFilter
       public:
         std::unordered_set<DWORD64> Extract(HANDLE hProcess, DWORD64 baseOfImage) const;
     };
-} // namespace FileFilter
+} // namespace Filter

@@ -30,7 +30,7 @@
 
 #include "File.hpp"
 
-namespace FileFilter
+namespace Filter
 {
     //----------------------------------------------------------------------------
     File::File(const std::filesystem::path& path) : path_{ path }
@@ -72,4 +72,4 @@ namespace FileFilter
     {
         return path_ == other.path_ && selectedLines_ == other.selectedLines_;
     }
-} // namespace FileFilter
+} // namespace Filter

@@ -31,7 +31,7 @@
 #include "Filter/LineFilter.hpp"
 #include "TestHelper/TemporaryPath.hpp"
 
-using namespace FileFilter;
+using namespace Filter;
 
 namespace FileFilterTest
 {

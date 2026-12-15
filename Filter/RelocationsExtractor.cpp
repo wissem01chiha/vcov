@@ -34,7 +34,7 @@
 #include "PEFileHeader.hpp"
 #include "ProcessMemory.hpp"
 
-namespace FileFilter
+namespace Filter
 {
     namespace
     {
@@ -147,4 +147,4 @@ namespace FileFilter
 
         return std::move(handler.relocations_);
     }
-} // namespace FileFilter
+} // namespace Filter

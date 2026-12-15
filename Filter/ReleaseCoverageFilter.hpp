@@ -33,7 +33,7 @@
 #include "FilterExport.h"
 #include "FilterPCH.h"
 
-namespace FileFilter
+namespace Filter
 {
     class IRelocationsExtractor;
     class ModuleInfo;
@@ -78,4 +78,4 @@ namespace FileFilter
 
         std::unique_ptr<ModuleData> mModuleData_;
     };
-} // namespace FileFilter
+} // namespace Filter

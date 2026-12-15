@@ -34,7 +34,7 @@
 namespace fs  = std::filesystem;
 namespace cov = CppCoverage;
 
-namespace OpenCppCoverageTest
+namespace VcovTest
 {
     namespace
     {
@@ -60,7 +60,7 @@ namespace OpenCppCoverageTest
         int RunCoverageForProgram(const fs::path&                  programToRun,
                                   const std::vector<std::wstring>& arguments)
         {
-            TestHelper::TemporaryPath tempFolder;
+            TemporaryPath tempFolder;
 
             int exitCode = RunCoverageForProgram(
                 { BuildExportTypeString(cov::ExportOptionParser::ExportTypeHtmlValue,
@@ -169,4 +169,4 @@ namespace OpenCppCoverageTest
             GetOutput({ cov::ProgramOptions::SelectedSourcesOption, "No match" }),
             cov::FilterAssistant::NoSourceFilesSelectedMsg));
     }
-} // namespace OpenCppCoverageTest
+} // namespace VcovTest

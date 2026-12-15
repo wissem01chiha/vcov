@@ -33,12 +33,12 @@
 #include <string>
 #include <vector>
 
-namespace FileFilter
+namespace Filter
 {
     class File;
 }
 
 namespace FileFilterTest
 {
-    std::vector<FileFilter::File> ToFiles(const std::vector<std::wstring>& filenames);
+    std::vector<Filter::File> ToFiles(const std::vector<std::wstring>& filenames);
 }

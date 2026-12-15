@@ -37,7 +37,7 @@
 #pragma warning(disable : 4275) // warning C4275: non dll-interface class 'std::exception'
                                 // used as base for dll-interface class
 
-namespace FileFilter
+namespace Filter
 {
     class VCOV_FILTEREXPORT_DLL UnifiedDiffParserException : public std::runtime_error
     {
@@ -50,6 +50,6 @@ namespace FileFilter
 
         explicit UnifiedDiffParserException(const std::wstring& message);
     };
-} // namespace FileFilter
+} // namespace Filter
 
 #pragma warning(pop)

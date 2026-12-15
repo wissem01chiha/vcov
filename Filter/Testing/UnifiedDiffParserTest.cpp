@@ -35,7 +35,7 @@
 #include <fstream>
 #include "Tools/Tool.hpp"
 
-using namespace FileFilter;
+using namespace Filter;
 namespace fs = std::filesystem;
 
 namespace FileFilterTest

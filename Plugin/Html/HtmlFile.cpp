@@ -33,25 +33,29 @@
 #pragma warning(push)
 #pragma warning(disable : 4251)
 
-namespace Exporter
+namespace Plugin
 {
-    //-------------------------------------------------------------------------
-    HtmlFile::HtmlFile(std::filesystem::path absolutePath, std::filesystem::path relativeLinkPath)
-        : absolutePath_(absolutePath), relativeLinkPath_(relativeLinkPath)
+    namespace Html
     {
-    }
+        //-------------------------------------------------------------------------
+        HtmlFile::HtmlFile(std::filesystem::path absolutePath,
+                           std::filesystem::path relativeLinkPath)
+            : absolutePath_(absolutePath), relativeLinkPath_(relativeLinkPath)
+        {
+        }
 
-    //-------------------------------------------------------------------------
-    const std::filesystem::path& HtmlFile::GetAbsolutePath() const
-    {
-        return absolutePath_;
-    }
+        //-------------------------------------------------------------------------
+        const std::filesystem::path& HtmlFile::GetAbsolutePath() const
+        {
+            return absolutePath_;
+        }
 
-    //-------------------------------------------------------------------------
-    const std::filesystem::path& HtmlFile::GetRelativeLinkPath() const
-    {
-        return relativeLinkPath_;
-    }
-} // namespace Exporter
+        //-------------------------------------------------------------------------
+        const std::filesystem::path& HtmlFile::GetRelativeLinkPath() const
+        {
+            return relativeLinkPath_;
+        }
+    } // namespace  Html
+};    // namespace Plugin
 
 #pragma warning(pop)

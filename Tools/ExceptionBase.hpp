@@ -46,7 +46,7 @@ namespace Tools
         ExceptionBase(const std::wstring& message);
     };
 
-   VCOV_TOOLSEXPORT_DLL  std::wstring GetFilename(const char*);
+    VCOV_TOOLSEXPORT_DLL std::wstring GetFilename(const char*);
 } // namespace Tools
 
 #pragma warning(pop)

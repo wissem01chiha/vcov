@@ -44,8 +44,7 @@ namespace CppCoverage
         : wildcardCoverageFilter_{ settings },
           unifiedDiffCoverageFilterManager_{ unifiedDiffSettingsCollection },
           lineFilter_{ excludedLineRegexes }, optionalReleaseCoverageFilter_{
-              useReleaseCoverageFilter ? std::make_unique<FileFilter::ReleaseCoverageFilter>()
-                                       : nullptr
+              useReleaseCoverageFilter ? std::make_unique<Filter::ReleaseCoverageFilter>() : nullptr
           }
     {
     }
@@ -69,9 +68,9 @@ namespace CppCoverage
     }
 
     //-------------------------------------------------------------------------
-    bool CoverageFilterManager::IsLineSelected(const FileFilter::ModuleInfo& moduleInfo,
-                                               const FileFilter::FileInfo&   fileInfo,
-                                               const FileFilter::LineInfo&   lineInfo)
+    bool CoverageFilterManager::IsLineSelected(const Filter::ModuleInfo& moduleInfo,
+                                               const Filter::FileInfo&   fileInfo,
+                                               const Filter::LineInfo&   lineInfo)
     {
         if (optionalReleaseCoverageFilter_ &&
             !optionalReleaseCoverageFilter_->IsLineSelected(moduleInfo, fileInfo, lineInfo))

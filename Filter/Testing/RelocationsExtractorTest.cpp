@@ -110,7 +110,7 @@ namespace FileFilterTest
     //-------------------------------------------------------------------------
     TEST(RelocationsExtractorTest, Extract)
     {
-        FileFilter::RelocationsExtractor extractor;
+        Filter::RelocationsExtractor extractor;
 
         auto hProcess = GetCurrentProcess();
         auto hModule  = GetModuleHandle(TestCoverageOptimizedBuild::GetOutputBinaryPath().c_str());

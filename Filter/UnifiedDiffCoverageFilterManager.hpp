@@ -33,12 +33,12 @@
 #include "FilterExport.h"
 #include "FilterPCH.h"
 
-namespace FileFilter
+namespace Filter
 {
     class UnifiedDiffCoverageFilter;
     class FileInfo;
     class LineInfo;
-} // namespace FileFilter
+} // namespace Filter
 
 namespace CppCoverage
 {
@@ -50,14 +50,14 @@ namespace CppCoverage
         explicit UnifiedDiffCoverageFilterManager(const std::vector<UnifiedDiffSettings>&);
 
         using UnifiedDiffCoverageFilters =
-            std::vector<std::unique_ptr<FileFilter::UnifiedDiffCoverageFilter>>;
+            std::vector<std::unique_ptr<Filter::UnifiedDiffCoverageFilter>>;
 
         explicit UnifiedDiffCoverageFilterManager(UnifiedDiffCoverageFilters&&);
 
         ~UnifiedDiffCoverageFilterManager();
 
         bool IsSourceFileSelected(const std::wstring& filename);
-        bool IsLineSelected(const FileFilter::FileInfo&, const FileFilter::LineInfo&);
+        bool IsLineSelected(const Filter::FileInfo&, const Filter::LineInfo&);
 
         std::vector<std::wstring> ComputeWarningMessageLines(size_t maxUnmatchPaths) const;
 
@@ -70,7 +70,7 @@ namespace CppCoverage
         ComputeWarningMessageLines(const std::set<std::filesystem::path>& unmatchPaths,
                                    size_t                                 maxUnmatchPaths) const;
 
-        const std::set<int>&             GetExecutableLinesSet(const FileFilter::FileInfo&);
+        const std::set<int>&             GetExecutableLinesSet(const Filter::FileInfo&);
         const UnifiedDiffCoverageFilters unifiedDiffCoverageFilters_;
 
         struct ExecutableLineCache

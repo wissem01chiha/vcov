@@ -35,7 +35,7 @@
 #include "MappedFile.hpp"
 #include "Tool.hpp"
 
-namespace FileFilter
+namespace Filter
 {
     //-------------------------------------------------------------------------
     LineFilter::LineFilter(const std::vector<std::wstring>& excludedLineRegexes, bool enableLog)
@@ -105,4 +105,4 @@ namespace FileFilter
     {
         return fileReadCount_;
     }
-} // namespace FileFilter
+} // namespace Filter

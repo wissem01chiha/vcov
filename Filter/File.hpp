@@ -33,7 +33,7 @@
 #include "FilterExport.h"
 #include "FilterPCH.h"
 
-namespace FileFilter
+namespace Filter
 {
     class VCOV_FILTEREXPORT_DLL File
     {
@@ -59,4 +59,4 @@ namespace FileFilter
         std::filesystem::path path_;
         std::set<int>         selectedLines_;
     };
-} // namespace FileFilter
+} // namespace Filter

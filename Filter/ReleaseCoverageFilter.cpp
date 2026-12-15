@@ -36,7 +36,7 @@
 #include "ModuleInfo.hpp"
 #include "RelocationsExtractor.hpp"
 
-namespace FileFilter
+namespace Filter
 {
     //-------------------------------------------------------------------------
     ReleaseCoverageFilter::ReleaseCoverageFilter()
@@ -122,4 +122,4 @@ namespace FileFilter
             fileData->lastSymbolAddresses_.insert(pair.second);
         return fileData;
     }
-} // namespace FileFilter
+} // namespace Filter

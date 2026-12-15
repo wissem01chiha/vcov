@@ -38,7 +38,7 @@ namespace Tools
     class MappedFile;
 }
 
-namespace FileFilter
+namespace Filter
 {
     class FileInfo;
     class LineInfo;
@@ -69,4 +69,4 @@ namespace FileFilter
         int                                fileReadCount_;
         const bool                         enableLog_;
     };
-} // namespace FileFilter
+} // namespace Filter

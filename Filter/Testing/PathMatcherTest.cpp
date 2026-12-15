@@ -34,7 +34,7 @@
 #include "FileFilter/PathMatcher.hpp"
 #include "Tools.hpp"
 
-using namespace FileFilter;
+using namespace Filter;
 namespace fs = std::filesystem;
 
 namespace std

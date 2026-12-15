@@ -38,7 +38,7 @@
 
 namespace fs = std::filesystem;
 
-namespace Exporter
+namespace Plugin
 {
 
     //---------------------------------------------------------------------
@@ -61,75 +61,78 @@ namespace Exporter
         }
     }
 
-    //-------------------------------------------------------------------------
-    struct HtmlFolderStructure::Hierarchy
+    namespace Html
     {
-        explicit Hierarchy(const std::filesystem::path& path) : path_{ path }
+        //-------------------------------------------------------------------------
+        struct HtmlFolderStructure::Hierarchy
         {
-            fs::create_directories(path);
+            explicit Hierarchy(const std::filesystem::path& path) : path_{ path }
+            {
+                fs::create_directories(path);
+            }
+
+            std::filesystem::path path_;
+            Tools::UniquePath     uniqueChildrenPath_;
+        };
+
+        //-------------------------------------------------------------------------
+        const std::wstring HtmlFolderStructure::ThirdParty    = L"third-party";
+        const std::wstring HtmlFolderStructure::FolderModules = L"Modules";
+
+        //-------------------------------------------------------------------------
+        HtmlFolderStructure::HtmlFolderStructure(const std::filesystem::path& templateFolder)
+            : templateFolder_(templateFolder)
+        {
         }
 
-        std::filesystem::path path_;
-        Tools::UniquePath     uniqueChildrenPath_;
-    };
+        //-------------------------------------------------------------------------
+        HtmlFolderStructure::~HtmlFolderStructure() = default;
 
-    //-------------------------------------------------------------------------
-    const std::wstring HtmlFolderStructure::ThirdParty    = L"third-party";
-    const std::wstring HtmlFolderStructure::FolderModules = L"Modules";
+        //-------------------------------------------------------------------------
+        std::filesystem::path
+        HtmlFolderStructure::CreateCurrentRoot(const std::filesystem::path& outputFolder)
+        {
+            auto root{ fs::absolute(outputFolder) };
+            optionalCurrentRoot_ = std::make_unique<Hierarchy>(root);
+            CopyRecursiveDirectoryContent(templateFolder_ / HtmlFolderStructure::ThirdParty,
+                                          root / HtmlFolderStructure::ThirdParty);
 
-    //-------------------------------------------------------------------------
-    HtmlFolderStructure::HtmlFolderStructure(const std::filesystem::path& templateFolder)
-        : templateFolder_(templateFolder)
-    {
-    }
+            return root;
+        }
 
-    //-------------------------------------------------------------------------
-    HtmlFolderStructure::~HtmlFolderStructure() = default;
+        //-------------------------------------------------------------------------
+        HtmlFile HtmlFolderStructure::CreateCurrentModule(const std::filesystem::path& modulePath)
+        {
+            if (!optionalCurrentRoot_)
+                THROW(L"No root is selected");
 
-    //-------------------------------------------------------------------------
-    std::filesystem::path
-    HtmlFolderStructure::CreateCurrentRoot(const std::filesystem::path& outputFolder)
-    {
-        auto root{ fs::absolute(outputFolder) };
-        optionalCurrentRoot_ = std::make_unique<Hierarchy>(root);
-        CopyRecursiveDirectoryContent(templateFolder_ / HtmlFolderStructure::ThirdParty,
-                                      root / HtmlFolderStructure::ThirdParty);
+            auto moduleFilename = modulePath.filename();
+            auto moduleName     = moduleFilename.replace_extension(""); // remove extension
+            auto folderModules  = optionalCurrentRoot_->path_ / HtmlFolderStructure::FolderModules;
 
-        return root;
-    }
+            auto moduleFolder = folderModules / moduleName;
+            auto uniqueModulesFolder =
+                optionalCurrentRoot_->uniqueChildrenPath_.GetUniquePath(moduleFolder);
+            optionalCurrentModule_  = std::make_unique<Hierarchy>(uniqueModulesFolder);
+            fs::path moduleHtmlPath = uniqueModulesFolder.wstring() + L".html";
 
-    //-------------------------------------------------------------------------
-    HtmlFile HtmlFolderStructure::CreateCurrentModule(const std::filesystem::path& modulePath)
-    {
-        if (!optionalCurrentRoot_)
-            THROW(L"No root is selected");
+            return HtmlFile{ moduleHtmlPath, fs::path{ HtmlFolderStructure::FolderModules } /
+                                                 moduleHtmlPath.filename() };
+        }
 
-        auto moduleFilename = modulePath.filename();
-        auto moduleName     = moduleFilename.replace_extension(""); // remove extension
-        auto folderModules  = optionalCurrentRoot_->path_ / HtmlFolderStructure::FolderModules;
+        //---------------------------------------------------------------------
+        HtmlFile HtmlFolderStructure::GetHtmlFilePath(const std::filesystem::path& filePath) const
+        {
+            if (!optionalCurrentModule_)
+                THROW(L"No root module selected");
 
-        auto moduleFolder = folderModules / moduleName;
-        auto uniqueModulesFolder =
-            optionalCurrentRoot_->uniqueChildrenPath_.GetUniquePath(moduleFolder);
-        optionalCurrentModule_  = std::make_unique<Hierarchy>(uniqueModulesFolder);
-        fs::path moduleHtmlPath = uniqueModulesFolder.wstring() + L".html";
+            auto        filename   = filePath.filename();
+            auto        output     = filename.wstring() + L".html";
+            const auto& modulePath = optionalCurrentModule_->path_;
+            auto        fileHtmlPath =
+                optionalCurrentModule_->uniqueChildrenPath_.GetUniquePath(modulePath / output);
 
-        return HtmlFile{ moduleHtmlPath, fs::path{ HtmlFolderStructure::FolderModules } /
-                                             moduleHtmlPath.filename() };
-    }
-
-    //---------------------------------------------------------------------
-    HtmlFile HtmlFolderStructure::GetHtmlFilePath(const std::filesystem::path& filePath) const
-    {
-        if (!optionalCurrentModule_)
-            THROW(L"No root module selected");
-
-        auto        filename   = filePath.filename();
-        auto        output     = filename.wstring() + L".html";
-        const auto& modulePath = optionalCurrentModule_->path_;
-        auto        fileHtmlPath =
-            optionalCurrentModule_->uniqueChildrenPath_.GetUniquePath(modulePath / output);
-
-        return HtmlFile{ fileHtmlPath, modulePath.filename() / fileHtmlPath.filename() };
-    }
-} // namespace Exporter
+            return HtmlFile{ fileHtmlPath, modulePath.filename() / fileHtmlPath.filename() };
+        }
+    } // namespace  Html
+};    // namespace Plugin

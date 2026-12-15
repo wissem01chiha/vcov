@@ -37,7 +37,7 @@
 #include "UnifiedDiffCoverageFilterManager.hpp"
 #include "WildcardCoverageFilter.hpp"
 
-namespace FileFilter
+namespace Filter
 {
     class ReleaseCoverageFilter;
 }
@@ -59,8 +59,8 @@ namespace CppCoverage
 
         bool IsModuleSelected(const std::wstring& filename) const override;
         bool IsSourceFileSelected(const std::wstring& filename) override;
-        bool IsLineSelected(const FileFilter::ModuleInfo&, const FileFilter::FileInfo&,
-                            const FileFilter::LineInfo&) override;
+        bool IsLineSelected(const Filter::ModuleInfo&, const Filter::FileInfo&,
+                            const Filter::LineInfo&) override;
 
         std::vector<std::wstring> ComputeWarningMessageLines(size_t maxUnmatchPaths) const;
 
@@ -70,8 +70,8 @@ namespace CppCoverage
 
         const WildcardCoverageFilter     wildcardCoverageFilter_;
         UnifiedDiffCoverageFilterManager unifiedDiffCoverageFilterManager_;
-        FileFilter::LineFilter           lineFilter_;
+        Filter::LineFilter               lineFilter_;
 
-        const std::unique_ptr<FileFilter::ReleaseCoverageFilter> optionalReleaseCoverageFilter_;
+        const std::unique_ptr<Filter::ReleaseCoverageFilter> optionalReleaseCoverageFilter_;
     };
 } // namespace CppCoverage

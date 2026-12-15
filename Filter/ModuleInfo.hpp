@@ -32,7 +32,7 @@
 
 #include "FilterPCH.h"
 
-namespace FileFilter
+namespace Filter
 {
     class ModuleInfo
     {
@@ -47,4 +47,4 @@ namespace FileFilter
         const std::filesystem::path path_;
         void* const                 baseOfImage_;
     };
-} // namespace FileFilter
+} // namespace Filter

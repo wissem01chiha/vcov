@@ -52,7 +52,7 @@
 namespace cov     = CppCoverage;
 namespace logging = boost::log;
 
-namespace Vcov
+namespace Console
 {
     namespace
     {
@@ -92,9 +92,10 @@ namespace Vcov
             const auto& exports = options.GetExports();
             std::map<cov::OptionsExportType, std::unique_ptr<Exporter::IExporter>> exporters;
 
-            exporters.emplace(cov::OptionsExportType::Html,
-                              std::unique_ptr<Exporter::IExporter>(
-                                  std::make_unique<Exporter::HtmlExporter>(GetTemplateFolder())));
+            exporters.emplace(
+                cov::OptionsExportType::Html,
+                std::unique_ptr<Exporter::IExporter>(
+                    std::make_unique<Plugin::Html::HtmlExporter>(GetTemplateFolder())));
             exporters.emplace(cov::OptionsExportType::Cobertura,
                               std::unique_ptr<Exporter::IExporter>(
                                   std::make_unique<Exporter::CoberturaExporter>()));
@@ -215,8 +216,7 @@ namespace Vcov
     } // namespace
 
     //-----------------------------------------------------------------------------
-    int OpenCppCoverage::Run(int argc, const char** argv,
-                             std::wostream* emptyOptionsExplanation) const
+    int Vcov::Run(int argc, const char** argv, std::wostream* emptyOptionsExplanation) const
     {
         auto warningManager = std::make_shared<Tools::WarningManager>();
         std::vector<std::unique_ptr<cov::IOptionParser>> optionParsers;
@@ -237,7 +237,7 @@ namespace Vcov
         {
             try
             {
-                status = ::Vcov::Run(*options, exporterPluginManager, warningManager);
+                status = ::Console::Run(*options, exporterPluginManager, warningManager);
             }
             catch (const std::exception& e)
             {
@@ -258,4 +258,4 @@ namespace Vcov
 
         return status;
     }
-} // namespace Vcov
+} // namespace Console

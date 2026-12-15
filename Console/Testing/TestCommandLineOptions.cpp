@@ -42,7 +42,7 @@
 namespace fs  = std::filesystem;
 namespace cov = CppCoverage;
 
-namespace OpenCppCoverageTest
+namespace VcovTest
 {
     namespace
     {
@@ -190,4 +190,4 @@ namespace OpenCppCoverageTest
         ASSERT_EQ(OpenCppCoverage::FailureExitCode,
                   RunCoverageOnProgramWithExitCode(coverageArguments));
     }
-} // namespace OpenCppCoverageTest
+} // namespace VcovTest

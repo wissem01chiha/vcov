@@ -45,7 +45,7 @@
 namespace fs  = std::filesystem;
 namespace cov = CppCoverage;
 
-namespace OpenCppCoverageTest
+namespace VcovTest
 {
     namespace
     {
@@ -131,4 +131,4 @@ namespace OpenCppCoverageTest
         ASSERT_NE(0, std::filesystem::file_size(output));
     }
 
-} // namespace OpenCppCoverageTest
+} // namespace VcovTest

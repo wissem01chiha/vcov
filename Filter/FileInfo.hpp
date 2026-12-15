@@ -33,7 +33,7 @@
 #include "LineInfo.hpp"
 #include "FilterPCH.h"
 
-namespace FileFilter
+namespace Filter
 {
     class FileInfo
     {
@@ -46,4 +46,4 @@ namespace FileFilter
         const std::filesystem::path filePath_;
         const std::vector<LineInfo> lineInfoColllection_;
     };
-} // namespace FileFilter
+} // namespace Filter

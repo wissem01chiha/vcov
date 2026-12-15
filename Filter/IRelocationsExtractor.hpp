@@ -33,7 +33,7 @@
 #include "FilterExport.h"
 #include "FilterPCH.h"
 
-namespace FileFilter
+namespace Filter
 {
     class VCOV_FILTEREXPORT_DLL IRelocationsExtractor
     {
@@ -43,4 +43,4 @@ namespace FileFilter
         }
         virtual std::unordered_set<DWORD64> Extract(HANDLE hProcess, DWORD64 baseOfImage) const = 0;
     };
-} // namespace FileFilter
+} // namespace Filter

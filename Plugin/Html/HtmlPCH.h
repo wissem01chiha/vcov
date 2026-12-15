@@ -46,3 +46,8 @@
 #include <boost/optional/optional.hpp>
 #include <boost/algorithm/string.hpp>
 #include <boost/uuid/uuid_io.hpp>
+
+// Disable: This header is deprecated. Use <boost/integer/integer_log2.hpp>
+// instead.
+#define BOOST_ALLOW_DEPRECATED_HEADERS
+#include <boost/uuid/uuid_generators.hpp>

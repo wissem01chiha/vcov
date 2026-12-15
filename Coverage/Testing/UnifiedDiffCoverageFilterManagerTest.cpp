@@ -37,17 +37,17 @@ namespace CppCoverageTest
         UnifiedDiffCoverageFilters CreateFilter(const std::vector<fs::path>& paths,
                                                 const std::vector<int>&      selectedLines = {})
         {
-            UnifiedDiffCoverageFilters    filters;
-            std::vector<FileFilter::File> files;
+            UnifiedDiffCoverageFilters filters;
+            std::vector<Filter::File>  files;
 
             for (const auto& path : paths)
             {
-                FileFilter::File file{ path };
+                Filter::File file{ path };
                 file.AddSelectedLines(selectedLines);
                 files.emplace_back(std::move(file));
             }
-            filters.push_back(std::make_unique<FileFilter::UnifiedDiffCoverageFilter>(
-                std::move(files), boost::none));
+            filters.push_back(
+                std::make_unique<Filter::UnifiedDiffCoverageFilter>(std::move(files), boost::none));
 
             return filters;
         }
@@ -119,12 +119,12 @@ namespace CppCoverageTest
         auto           filters       = CreateFilter({ filename }, selectedLines);
         auto           filterManager = CreateFilterManager(std::move(filters));
 
-        std::vector<FileFilter::LineInfo> lineInfoColllection;
+        std::vector<Filter::LineInfo> lineInfoColllection;
 
         for (auto line : selectedLines)
             lineInfoColllection.emplace_back(line, 0, 0);
-        FileFilter::FileInfo fileInfo{ filename, std::move(lineInfoColllection) };
-        FileFilter::LineInfo lineInfo{ lineNumber, 0, 0 };
+        Filter::FileInfo fileInfo{ filename, std::move(lineInfoColllection) };
+        Filter::LineInfo lineInfo{ lineNumber, 0, 0 };
 
         return filterManager->IsLineSelected(fileInfo, lineInfo);
     }

@@ -33,12 +33,12 @@
 #include "FilterExport.h"
 #include "FilterPCH.h"
 
-namespace FileFilter
+namespace Filter
 {
     class ModuleInfo;
     class FileInfo;
     class LineInfo;
-} // namespace FileFilter
+} // namespace Filter
 
 namespace CppCoverage
 {
@@ -51,7 +51,7 @@ namespace CppCoverage
 
         virtual bool IsModuleSelected(const std::wstring& filename) const = 0;
         virtual bool IsSourceFileSelected(const std::wstring& filename)   = 0;
-        virtual bool IsLineSelected(const FileFilter::ModuleInfo&, const FileFilter::FileInfo&,
-                                    const FileFilter::LineInfo&)          = 0;
+        virtual bool IsLineSelected(const Filter::ModuleInfo&, const Filter::FileInfo&,
+                                    const Filter::LineInfo&)              = 0;
     };
 } // namespace CppCoverage

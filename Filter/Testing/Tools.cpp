@@ -33,9 +33,9 @@
 namespace FileFilterTest
 {
     //-----------------------------------------------------------------
-    std::vector<FileFilter::File> ToFiles(const std::vector<std::wstring>& filenames)
+    std::vector<Filter::File> ToFiles(const std::vector<std::wstring>& filenames)
     {
-        std::vector<FileFilter::File> files;
+        std::vector<Filter::File> files;
 
         for (auto& filename : filenames)
             files.emplace_back(filename);

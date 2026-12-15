@@ -42,6 +42,11 @@
 #include <tchar.h>
 #include <iosfwd>
 
+// Poco includes
+#include <Poco/Pipe.h>
+#include <Poco/PipeStream.h>
+#include <Poco/Process.h>
+
 #if VCOV_BUILD_TESTS
 #include <gmock/gmock.h>
 #include <gtest/gtest.h>

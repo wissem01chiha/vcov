@@ -30,7 +30,7 @@
 
 #pragma once
 
-#include "ConsolePCH.h"
+#include "TestingPCH.h"
 
 namespace VcovTest
 {

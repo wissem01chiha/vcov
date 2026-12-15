@@ -34,116 +34,121 @@
 
 namespace fs = std::filesystem;
 
-namespace Exporter
+namespace Plugin
 {
-
-    //---------------------------------------------------------------------
-    bool HaveSameCoverage(const Plugin::LineCoverage* lineCoverage,
-                          const Plugin::LineCoverage* otherLineCoverage)
+    namespace Html
     {
-        if (!lineCoverage || !otherLineCoverage)
-            return lineCoverage == otherLineCoverage;
-        return lineCoverage->HasBeenExecuted() == otherLineCoverage->HasBeenExecuted();
-    }
-
-    //---------------------------------------------------------------------
-    std::wstring GetStyle(const Plugin::LineCoverage* lineCoverage)
-    {
-        if (!lineCoverage)
-            return L"";
-
-        return (lineCoverage->HasBeenExecuted())
-                   ? HtmlFileCoverageExporter::StyleBackgroundColorExecuted
-                   : HtmlFileCoverageExporter::StyleBackgroundColorUnexecuted;
-    }
-
-    //---------------------------------------------------------------------
-    void AddEndStyleIfNeeded(std::wostream&              output,
-                             const Plugin::LineCoverage* previousLineCoverage)
-    {
-        if (previousLineCoverage)
-            output << HtmlFileCoverageExporter::EndStyle;
-    }
-
-    //---------------------------------------------------------------------
-    bool AddLineCoverageColor(std::wostream& output, const std::wstring& line,
-                              const Plugin::LineCoverage* lineCoverage,
-                              const Plugin::LineCoverage* previousLineCoverage)
-    {
-        if (HaveSameCoverage(lineCoverage, previousLineCoverage))
+        //---------------------------------------------------------------------
+        bool HaveSameCoverage(const Plugin::LineCoverage* lineCoverage,
+                              const Plugin::LineCoverage* otherLineCoverage)
         {
-            output << std::endl << line;
-            return false;
+            if (!lineCoverage || !otherLineCoverage)
+                return lineCoverage == otherLineCoverage;
+            return lineCoverage->HasBeenExecuted() == otherLineCoverage->HasBeenExecuted();
         }
 
-        AddEndStyleIfNeeded(output, previousLineCoverage);
-        auto style = GetStyle(lineCoverage);
-
-        output << std::endl;
-        output << style << line;
-
-        return !style.empty();
-    }
-
-    const std::wstring StyleBackgroundColor = L"<span style = \"background-color:#";
-
-    const std::wstring HtmlFileCoverageExporter::StyleBackgroundColorExecuted =
-        StyleBackgroundColor + L"dfd" + L"\">";
-    const std::wstring HtmlFileCoverageExporter::StyleBackgroundColorUnexecuted =
-        StyleBackgroundColor + L"fdd" + L"\">";
-    const std::wstring HtmlFileCoverageExporter::EndStyle = L"</span>";
-
-    //-------------------------------------------------------------------------
-    HtmlFileCoverageExporter::HtmlFileCoverageExporter(int maxSourceLineCount,
-                                                       int maxSourceLineStyleChangesCount,
-                                                       int maxStyleChangesCount)
-        : maxSourceLineCount_{ maxSourceLineCount },
-          maxSourceLineStyleChangesCount_{ maxSourceLineStyleChangesCount },
-          maxStyleChangesCount_{ maxStyleChangesCount }
-    {
-    }
-
-    //-------------------------------------------------------------------------
-    bool HtmlFileCoverageExporter::Export(const Plugin::FileCoverage& fileCoverage,
-                                          std::wostream&              output) const
-    {
-        auto filePath = fileCoverage.GetPath();
-
-        std::wifstream ifs{ filePath.string() };
-        if (!ifs)
-            THROW(L"Cannot open file : " + filePath.wstring());
-
-        std::wstring                line;
-        const Plugin::LineCoverage* previousLineCoverage = nullptr;
-        int                         styleChangesCount    = 0;
-        int                         lineCount            = 0;
-        for (int i = 1; std::getline(ifs, line); ++i)
+        //---------------------------------------------------------------------
+        std::wstring GetStyle(const Plugin::LineCoverage* lineCoverage)
         {
-            auto lineCoverage = fileCoverage[i];
+            if (!lineCoverage)
+                return L"";
 
-            line = boost::spirit::classic::xml::encode(line);
-            if (AddLineCoverageColor(output, line, lineCoverage, previousLineCoverage))
-                ++styleChangesCount;
-            ++lineCount;
-            previousLineCoverage = lineCoverage;
+            return (lineCoverage->HasBeenExecuted())
+                       ? HtmlFileCoverageExporter::StyleBackgroundColorExecuted
+                       : HtmlFileCoverageExporter::StyleBackgroundColorUnexecuted;
         }
-        AddEndStyleIfNeeded(output, previousLineCoverage);
-        output.flush();
 
-        return MustEnableCodePrettify(lineCount, styleChangesCount);
-    }
+        //---------------------------------------------------------------------
+        void AddEndStyleIfNeeded(std::wostream&              output,
+                                 const Plugin::LineCoverage* previousLineCoverage)
+        {
+            if (previousLineCoverage)
+                output << HtmlFileCoverageExporter::EndStyle;
+        }
 
-    //-------------------------------------------------------------------------
-    bool HtmlFileCoverageExporter::MustEnableCodePrettify(int lineCount,
-                                                          int styleChangesCount) const
-    {
-        if (lineCount > maxSourceLineCount_)
-            return false;
+        //---------------------------------------------------------------------
+        bool AddLineCoverageColor(std::wostream& output, const std::wstring& line,
+                                  const Plugin::LineCoverage* lineCoverage,
+                                  const Plugin::LineCoverage* previousLineCoverage)
+        {
+            if (HaveSameCoverage(lineCoverage, previousLineCoverage))
+            {
+                output << std::endl << line;
+                return false;
+            }
 
-        auto ratio = static_cast<double>(maxSourceLineStyleChangesCount_ - maxStyleChangesCount_) /
-                     (maxSourceLineCount_ - maxStyleChangesCount_);
-        auto maxStyleChanges = maxStyleChangesCount_ + (lineCount - maxStyleChangesCount_) * ratio;
+            AddEndStyleIfNeeded(output, previousLineCoverage);
+            auto style = GetStyle(lineCoverage);
 
-        return styleChangesCount <= maxStyleChanges;
-    }
-} // namespace Exporter
+            output << std::endl;
+            output << style << line;
+
+            return !style.empty();
+        }
+
+        const std::wstring StyleBackgroundColor = L"<span style = \"background-color:#";
+
+        const std::wstring HtmlFileCoverageExporter::StyleBackgroundColorExecuted =
+            StyleBackgroundColor + L"dfd" + L"\">";
+        const std::wstring HtmlFileCoverageExporter::StyleBackgroundColorUnexecuted =
+            StyleBackgroundColor + L"fdd" + L"\">";
+        const std::wstring HtmlFileCoverageExporter::EndStyle = L"</span>";
+
+        //-------------------------------------------------------------------------
+        HtmlFileCoverageExporter::HtmlFileCoverageExporter(int maxSourceLineCount,
+                                                           int maxSourceLineStyleChangesCount,
+                                                           int maxStyleChangesCount)
+            : maxSourceLineCount_{ maxSourceLineCount },
+              maxSourceLineStyleChangesCount_{ maxSourceLineStyleChangesCount },
+              maxStyleChangesCount_{ maxStyleChangesCount }
+        {
+        }
+
+        //-------------------------------------------------------------------------
+        bool HtmlFileCoverageExporter::Export(const Plugin::FileCoverage& fileCoverage,
+                                              std::wostream&              output) const
+        {
+            auto filePath = fileCoverage.GetPath();
+
+            std::wifstream ifs{ filePath.string() };
+            if (!ifs)
+                THROW(L"Cannot open file : " + filePath.wstring());
+
+            std::wstring                line;
+            const Plugin::LineCoverage* previousLineCoverage = nullptr;
+            int                         styleChangesCount    = 0;
+            int                         lineCount            = 0;
+            for (int i = 1; std::getline(ifs, line); ++i)
+            {
+                auto lineCoverage = fileCoverage[i];
+
+                line = boost::spirit::classic::xml::encode(line);
+                if (AddLineCoverageColor(output, line, lineCoverage, previousLineCoverage))
+                    ++styleChangesCount;
+                ++lineCount;
+                previousLineCoverage = lineCoverage;
+            }
+            AddEndStyleIfNeeded(output, previousLineCoverage);
+            output.flush();
+
+            return MustEnableCodePrettify(lineCount, styleChangesCount);
+        }
+
+        //-------------------------------------------------------------------------
+        bool HtmlFileCoverageExporter::MustEnableCodePrettify(int lineCount,
+                                                              int styleChangesCount) const
+        {
+            if (lineCount > maxSourceLineCount_)
+                return false;
+
+            auto ratio =
+                static_cast<double>(maxSourceLineStyleChangesCount_ - maxStyleChangesCount_) /
+                (maxSourceLineCount_ - maxStyleChangesCount_);
+            auto maxStyleChanges =
+                maxStyleChangesCount_ + (lineCount - maxStyleChangesCount_) * ratio;
+
+            return styleChangesCount <= maxStyleChanges;
+        }
+
+    } // namespace  Html
+};    // namespace Plugin

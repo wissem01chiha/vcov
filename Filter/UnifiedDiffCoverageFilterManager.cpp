@@ -58,7 +58,7 @@ namespace CppCoverage
         for (const auto& unifiedDiffSettings : unifiedDiffSettingsCollection)
         {
             unifiedDiffCoverageFilters.emplace_back(
-                std::make_unique<FileFilter::UnifiedDiffCoverageFilter>(
+                std::make_unique<Filter::UnifiedDiffCoverageFilter>(
                     unifiedDiffSettings.GetUnifiedDiffPath(),
                     unifiedDiffSettings.GetRootDiffFolder()));
         }
@@ -114,8 +114,8 @@ namespace CppCoverage
     }
 
     //-------------------------------------------------------------------------
-    bool UnifiedDiffCoverageFilterManager::IsLineSelected(const FileFilter::FileInfo& fileInfo,
-                                                          const FileFilter::LineInfo& lineInfo)
+    bool UnifiedDiffCoverageFilterManager::IsLineSelected(const Filter::FileInfo& fileInfo,
+                                                          const Filter::LineInfo& lineInfo)
     {
         if (unifiedDiffCoverageFilters_.empty())
             return true;
@@ -178,7 +178,7 @@ namespace CppCoverage
 
     //-------------------------------------------------------------------------
     const std::set<int>&
-    UnifiedDiffCoverageFilterManager::GetExecutableLinesSet(const FileFilter::FileInfo& fileInfo)
+    UnifiedDiffCoverageFilterManager::GetExecutableLinesSet(const Filter::FileInfo& fileInfo)
     {
         auto filePath = fileInfo.filePath_;
 

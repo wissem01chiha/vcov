@@ -37,7 +37,7 @@
 #pragma warning(disable : 4275) // warning C4275: non dll-interface class 'std::exception'
                                 // used as base for dll-interface class
 
-namespace FileFilter
+namespace Filter
 {
     class VCOV_FILTEREXPORT_DLL AmbiguousPathException : public std::runtime_error
     {
@@ -57,6 +57,6 @@ namespace FileFilter
         std::filesystem::path firstPossiblePath_;
         std::filesystem::path secondPossiblePath_;
     };
-} // namespace FileFilter
+} // namespace Filter
 
 #pragma warning(pop)

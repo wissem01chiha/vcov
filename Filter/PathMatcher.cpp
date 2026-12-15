@@ -35,7 +35,7 @@
 
 namespace fs = std::filesystem;
 
-namespace FileFilter
+namespace Filter
 {
     namespace
     {
@@ -225,4 +225,4 @@ namespace FileFilter
     {
         return pathMatcherEngine_->GetUnmatchedPaths();
     }
-} // namespace FileFilter
+} // namespace Filter

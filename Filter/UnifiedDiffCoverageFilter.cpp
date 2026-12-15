@@ -34,7 +34,7 @@
 #include "Log.hpp"
 #include "UnifiedDiffParser.hpp"
 
-namespace FileFilter
+namespace Filter
 {
     namespace
     {
@@ -124,4 +124,4 @@ namespace FileFilter
     {
         return pathMatcher_.GetUnmatchedPaths();
     }
-} // namespace FileFilter
+} // namespace Filter
